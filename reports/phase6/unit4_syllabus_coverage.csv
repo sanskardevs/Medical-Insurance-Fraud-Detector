@@ -1,0 +1,23 @@
+unit,requirement,status,evidence,notes
+IV,Structured NumPy claim-line dtype,Implemented and executed,src/payer_audit/storage.py; storage_roundtrip.json,Exact little-endian itemsize 40 bytes with recorded field offsets
+IV,Reversible integer identifier encoding,Implemented and round-trip validated,data/storage/unit4/academic/*/identifier_dictionaries.json; academic HDF5,Source/profile-local claim provider patient and procedure maps; numeric benchmark namespaces are deterministic
+IV,Integer-cent monetary storage,Implemented and validated,Memmap and HDF5 round-trip reports,Submitted billed amounts remain integer cents in academic USD profiles
+IV,Missing-value flags,Implemented and tested,tests/test_unit4_storage.py; dtype metadata,Field-specific bits distinguish missing from valid zero values
+IV,Structured np.memmap storage,Implemented and executed,storage_benchmark.csv; storage_roundtrip.json,Academic profiles plus 10K and 1M benchmark files validated read-only
+IV,Bounded chunked generation and processing,Implemented and executed,scripts/run_unit4_storage.py; benchmark metadata,100K record chunks by default; no full-workload DataFrame or Python row list
+IV,Provider and procedure aggregates,Implemented and validated,storage_roundtrip.json; benchmark provider_aggregates.csv and procedure_aggregates.csv,Chunked int64 totals match direct/reference totals on tests
+IV,40M bounded workload implementation,Implemented; execution pending approval,configs/unit4.yaml; scripts/run_unit4_storage.py,Exactly 1.6 GB raw Memmap; instructor acceptance record not found and workload not executed
+IV,HDF5 hierarchy and provenance,Implemented and executed,Academic data/storage/unit4/academic/*/payer_audit.h5,Contains claims lines provider_features graph and metadata groups with identifier maps
+IV,HDF5 chunking compression and round trips,Implemented and validated,storage_roundtrip.json; storage_benchmark.csv,Gzip level 4 with shuffle; line header feature graph identifier and metadata equality checked
+IV,Provider-patient bipartite graph,Implemented and executed,graph_summary.json; data/processed/unit4/graph/,Separate node namespaces; duplicate edges collapsed and encounter weights retained
+IV,CSR adjacency and isolates,Implemented and validated,src/payer_audit/graph.py; tests/test_unit4_graph.py,Reciprocal typed adjacency; source-listed isolate nodes retained
+IV,Python BFS reference and Numba connected components,Implemented and executed,graph_benchmark.csv; graph_summary.json,Python and fresh Numba dispatcher component labels and sizes match
+IV,Shared-patient provider features,Implemented and executed,graph_feature_dictionary.csv; provider_features/*.parquet,"Bounded provider-pair expansion; metrics are descriptive, not ring labels"
+IV,Independent Numba parallel summaries with prange,Implemented and executed,graph_benchmark.csv; numba_parallel_diagnostics/,Serial and parallel outputs match Python; no speedup assumed where measurements do not show one
+IV,Historical graph feature cutoff,Implemented and validated,graph_summary.json; historical_train_only_csr.npz; provider_features/*historical_train_only.parquet,Training claim IDs only; held-out claim IDs and future edges used count is zero
+IV,Matplotlib and Seaborn visualizations,Implemented and generated,reports/phase6/figures/,Peer z histograms available for pilot/main; external peer z output unavailable because no matching Unit III line-score file exists
+IV,Storage and graph performance measurements,Executed,storage_benchmark.csv; graph_benchmark.csv; memory_usage.json,Actual file bytes runtime peak RSS Numba init/warm times and numerical parity recorded
+IV,Pipeline dispatch and artifact reuse,Implemented and executed,pipeline_execution_summary.json,Unit all pilot reused Units I III and Phase II artifacts; Unit V remained pending
+IV,Phase 1 through Phase 5 preservation,Verified,preservation_snapshot.json; preservation_verification.json,935 prior files checked; no protected dataset model reference or Phase 1–5 report changed
+IV,Regression and Unit IV tests,Executed,test_results.txt; baseline_test_results.txt,Preserved 101-test baseline and ran complete expanded test suite
+V,PySpark wheel Keras PyTorch API and React frontend,Out of scope for this phase,README.md; attached Phase 6 request,Phase 6 stops after Unit IV

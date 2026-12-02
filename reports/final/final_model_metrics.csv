@@ -1,0 +1,10 @@
+experiment,profile,model,observation_grain,target,test_observations,positive_support,average_precision,f1,source_evidence,interpretation
+D01 provider classification,shared,logistic_regression,provider,PotentialFraud,811,76,0.6541538199,0.6229508197,reports/phase4/provider_model_metrics.csv,Retrospective provider-level label; AP is not accuracy.
+D01 provider classification,shared,hist_gradient_boosting,provider,PotentialFraud,811,76,0.7030336667,0.6143790850,reports/phase4/provider_model_metrics.csv,Retrospective provider-level label; AP is not accuracy.
+D01 provider classification,shared,isolation_forest,provider,PotentialFraud,811,76,0.5034408887,0.3728813559,reports/phase4/provider_model_metrics.csv,Retrospective provider-level label; AP is not accuracy.
+D01 provider classification,shared,lof_novelty,provider,PotentialFraud,811,76,0.1405111196,0.2000000000,reports/phase4/provider_model_metrics.csv,Retrospective provider-level label; AP is not accuracy.
+D01 provider classification,shared,anomaly_ensemble,provider,PotentialFraud,811,76,0.3334605702,0.3880597015,reports/phase4/provider_model_metrics.csv,Retrospective provider-level label; AP is not accuracy.
+d01_provider_classifier,shared,pytorch_mlp,provider,PotentialFraud,811,76,0.6654696427,0.6184210526,reports/phase7/neural_model_metrics.csv,Retrospective provider-level label; AP is not accuracy.
+d01_autoencoder,shared,keras_autoencoder,provider,PotentialFraud,811,76,0.4935484704,0.4487179487,reports/phase7/neural_model_metrics.csv,Retrospective provider-level label; AP is not accuracy.
+trackc_amount_utilization,main,pytorch_mlp,provider,synthetic_billing_ring_membership,75,10,0.1186344648,0.1568627451,reports/phase7/neural_model_metrics.csv,Synthetic and weak; graph-augmented result is transductive.
+trackc_peer_graph_augmented,main,pytorch_mlp,provider,synthetic_billing_ring_membership,75,10,0.1313708826,0.1875000000,reports/phase7/neural_model_metrics.csv,Synthetic and weak; graph-augmented result is transductive.

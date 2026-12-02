@@ -1,0 +1,8 @@
+# Data preparation, Parquet/HDF5 validation and descriptive EDA on Python 3.12.
+numpy==2.2.6
+pandas==2.3.3
+PyYAML==6.0.4
+pyarrow==26.0.1
+h5py==3.16.0
+matplotlib==3.10.8
+seaborn==0.13.2

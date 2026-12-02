@@ -1,0 +1,8 @@
+profile,split_method,split,sample_count,mae,rmse,r_squared,included_unseen_specialty_code_pairs,observation_grain,target,model_version
+main,chronological,train,86667,132.9275806321028,200.58856441073158,0.2682322741390506,False,synthetic claim line,submitted billed_amt in USD,unit2-trackc-charge-ols-v1
+main,chronological,validation,19565,134.70288066263385,200.5014954486149,0.2615639273947825,False,synthetic claim line,submitted billed_amt in USD,unit2-trackc-charge-ols-v1
+main,chronological,test,15775,134.46801805566656,200.96632300587416,0.25943986348445425,False,synthetic claim line,submitted billed_amt in USD,unit2-trackc-charge-ols-v1
+main,provider_group_holdout,train,85334,133.0918249235033,200.74003228502448,0.26851907134410313,False,synthetic claim line,submitted billed_amt in USD,unit2-trackc-charge-ols-v1
+main,provider_group_holdout,validation,18620,135.47265699355228,198.80216974786532,0.2661981545548342,False,synthetic claim line,submitted billed_amt in USD,unit2-trackc-charge-ols-v1
+main,provider_group_holdout,test,18053,133.76930582022095,202.22217141848884,0.2518800819371415,False,synthetic claim line,submitted billed_amt in USD,unit2-trackc-charge-ols-v1
+external_validation,frozen_main_model,external_validation,24485,137.92998328433765,211.307936339276,0.2308320119220728,False,synthetic claim line,submitted billed_amt in USD,unit2-trackc-charge-ols-v1

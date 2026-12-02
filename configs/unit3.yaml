@@ -1,0 +1,59 @@
+schema_version: 1
+project_id: 36
+unit: III
+project_name: Medical Insurance Claims Fraud, Upcoding & Phantom Billing Detector
+assignment_authority: professor_original_assignment_36_pages_1_and_25
+source:
+  id: SYNTH_TRACK_C
+  origin: controlled_synthetic_fictional_DEMO_claim_lines
+  profiles: [pilot, main]
+  currency: USD
+  amount_column: billed_cents
+  service_unit_column: units
+  procedure_code_system: DEMO
+  cms_benchmark: false
+aggregation:
+  group_columns: [source, provider_id, specialty, service_year, setting, cpt_code]
+  statistic: total_submitted_billed_cents_divided_by_total_positive_service_units
+  stable_sort: true
+  reduceat: true
+  missing_observation: NaN
+peer_reference:
+  strata: [specialty, service_year, setting, cpt_code]
+  provider_weighting: equal
+  minimum_other_providers: 5
+  standard_deviation: population
+  epsilon: 1.0e-9
+  leave_one_provider_out: true
+  unsupported_status: NOT_EVALUABLE
+experiments:
+  retrospective_descriptive:
+    enabled: true
+    same_period_comparison: true
+    label: retrospective_descriptive
+  chronological_predictive:
+    enabled: true
+    split_manifest: data/splits/{profile}_chronological_lines.csv
+    reference_partition: train
+    score_partitions: [validation, test]
+    reference_uses_validation_or_test: false
+    matched_service_year_and_setting_only: true
+    future_fallback: false
+    evaluation_grain: claim_line
+    provider_procedure_aggregate_grain_output: true
+    validation_threshold: maximum_f1_tie_break_highest_threshold
+    test_tuning: false
+    phase4_model_refit: false
+visualization:
+  libraries: [matplotlib, seaborn]
+  expose_provider_identifiers: false
+benchmark:
+  repetitions: 7
+  groupby_repetitions: 3
+  replicated_fixture_is_claim_data: false
+  run_40_million_lines: false
+scope:
+  regenerate_data: false
+  modify_phase4_artifacts: false
+  run_40_million_lines: false
+  implement_unit4_or_unit5: false

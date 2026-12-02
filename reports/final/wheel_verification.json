@@ -1,0 +1,32 @@
+{
+  "build_command": [
+    "python",
+    "-m",
+    "build",
+    "--wheel"
+  ],
+  "cluster_note": "Install the wheel and all required native/framework dependencies in both driver and worker Python environments before submitting Spark work.",
+  "import_test_working_directory": "temporary directory outside the repository",
+  "installation": "installed into the active Unit V virtual environment with --no-deps",
+  "probe": {
+    "join_count_preserved": true,
+    "join_rows": 1,
+    "module_path": "installed package path (outside repository)",
+    "segmented_amount_cents": [
+      300,
+      500
+    ],
+    "segmented_groups": 2,
+    "spark_master": "local[2]",
+    "version": "0.5.0",
+    "worker_import_results": [
+      "worker-a:0.5.0",
+      "worker-b:0.5.0"
+    ]
+  },
+  "status": "passed",
+  "wheel_path": "dist/payer_audit-0.5.0-py3-none-any.whl",
+  "wheel_sha256": "74418d3459557bafc15d92d5bc62f546ac28cf111be8a423ed29a2f76df412c4",
+  "wheel_size_bytes": 113441,
+  "worker_delivery": "wheel installed in the local driver/worker environment; no --py-files wheel shortcut used"
+}

@@ -1,0 +1,68 @@
+schema_version: 2
+simulation_notice: All Track C rows and scenario labels are synthetic; they do not represent industry prevalence or adjudicated real fraud.
+default_fraud_scenario_distribution:
+  upcoding: 0.40
+  phantom_billing: 0.35
+  duplicate_billing: 0.15
+  billing_ring_related: 0.10
+profiles:
+  pilot:
+    profile_kind: pilot
+    seed: 42
+    claims: 10000
+    patients: 10000
+    providers: 500
+    specialties: 10
+    billing_rings: 10
+    providers_per_ring: 10
+    fraud_prevalence: 0.05
+    fraud_scenario_distribution: {upcoding: 0.40, phantom_billing: 0.35, duplicate_billing: 0.15, billing_ring_related: 0.10}
+  main:
+    profile_kind: main
+    seed: 42
+    claims: 100000
+    patients: 10000
+    providers: 500
+    specialties: 10
+    billing_rings: 10
+    providers_per_ring: 10
+    fraud_prevalence: 0.05
+    fraud_scenario_distribution: {upcoding: 0.40, phantom_billing: 0.35, duplicate_billing: 0.15, billing_ring_related: 0.10}
+  external_validation:
+    profile_kind: external_validation
+    seed: 2027
+    claims: 20000
+    patients: 5000
+    providers: 300
+    specialties: 10
+    billing_rings: 10
+    providers_per_ring: 10
+    fraud_prevalence: 0.07
+    fraud_scenario_distribution: {upcoding: 0.35, phantom_billing: 0.30, duplicate_billing: 0.20, billing_ring_related: 0.15}
+  performance:
+    profile_kind: performance
+    seed: 31415
+    claims: null
+    claim_lines: 1000000
+    patients: 100000
+    providers: 5000
+    specialties: 10
+    billing_rings: 100
+    chunk_size_claims: 100000
+    chunked_generation: true
+    generation_enabled: false
+    requires_explicit_approval: true
+  full_scale:
+    profile_kind: full_scale
+    seed: 271828
+    claims: null
+    claim_lines: 40000000
+    patients: 1000000
+    providers: 50000
+    specialties: 10
+    billing_rings: 1000
+    chunk_size_claims: 100000
+    chunked_generation: true
+    generation_enabled: false
+    requires_explicit_approval: true
+    note: Unit IV load benchmark only; not executed in Phase 2.

@@ -1,0 +1,166 @@
+project:
+  id: 36
+  name: Medical Insurance Claims Fraud, Upcoding & Phantom Billing Detector
+  currency_policy: Keep source currencies separate; D06 is INR, U.S. sources are USD.
+  raw_policy: Downloaded files are immutable; store source files under their D01-D08 directory.
+  instructor_assignment_status: Original professor assignment is available locally; pages 1 and 25 are the primary requirement source. Do not redistribute the university document without permission.
+
+datasets:
+  D01:
+    name: Kaggle Healthcare Provider Fraud Detection Analysis
+    source_url: https://www.kaggle.com/datasets/rohitrox/healthcare-provider-fraud-detection-analysis
+    landing_url: https://www.kaggle.com/datasets/rohitrox/healthcare-provider-fraud-detection-analysis
+    version: KaggleHub 1.0.3 download on 2026-12-02; source filenames include train/test timestamps, but the KaggleHub result did not expose an immutable revision ID.
+    license: CC0 1.0 (Kaggle dataset card).
+    origin: Medicare-derived records as described on the Kaggle dataset page; individual claims are de-identified and not service-event verified.
+    destination: data/raw/D01_kaggle
+    access_status: acquired
+    acquisition: kagglehub.dataset_download:rohitrox/healthcare-provider-fraud-detection-analysis
+    expected_files: []
+    string_columns: [Provider, BeneID, ClaimID, NPI, HCPCS, ICD, DiagnosisCode, ProcedureCode]
+    currency: USD
+    label_scope: Provider-level PotentialFraud only; never a claim-level ground-truth label.
+    limitations: Provider IDs have no verified crosswalk to CMS NPIs; reimbursement is not submitted billed charge; no independent service-event truth.
+
+  D02:
+    name: Medicare Physician & Other Practitioners by Provider and Service, 2024
+    source_url: https://catalog.data.gov/dataset/medicare-physician-other-practitioners-by-provider-and-service-2024-12-01
+    landing_url: https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service
+    version: Calendar year 2024; CMS file release PHY_R26_P05_V10_D24, modified 2026-05-21.
+    license: U.S. Government Works (per Data.gov resource metadata).
+    origin: Observed, disclosure-limited Medicare Part B provider-service aggregates.
+    destination: data/raw/D02_cms_provider_service
+    access_status: blocked_http_403
+    access_note: Direct CSV and data dictionary/API requests returned HTTP 403 Access Denied from data.cms.gov during this phase; Data.gov catalog metadata was readable.
+    downloads:
+      - url: https://data.cms.gov/sites/default/files/2026-05/b5ebab5a-f490-418a-9bce-4b9f31419356/PHY_R26_P05_V10_D24_Prov_Svc.csv
+        filename: PHY_R26_P05_V10_D24_Prov_Svc.csv
+      - url: https://data.cms.gov/data-api/v1/dataset/335e5f35-eca6-482d-87b3-f99883e213e3/dictionary
+        filename: D02_data_dictionary.json
+    expected_rows: 1296739
+    expected_columns: 81
+    string_columns: [Rndrng_NPI, HCPCS_Cd, Place_Of_Srvc, HCPCS_Cd_Desc]
+    currency: USD
+    label_scope: No fraud labels.
+    limitations: Aggregate provider/code/place-of-service rows, not claim lines or patient records; fields include average submitted charges, allowed amounts, Medicare payments and service counts.
+
+  D03:
+    name: CMS Synthetic Medicare Enrollment, Fee-for-Service Claims and PDE PUFs
+    source_url: https://data.cms.gov/collection/synthetic-medicare-enrollment-fee-for-service-claims-and-prescription-drug-event
+    documentation_url: https://data.cms.gov/sites/default/files/2023-05/d51e1218-68c3-4c7c-9598-0b81f22fe903/User%20Guide%20-%20CMS%20Synthetic%20RIF%20Files%20May%202023_AM508_v2.pdf
+    version: CMS Synthetic RIF PUF user guide, May 2023; beneficiary_2015.csv through beneficiary_2023.csv.
+    license: Public-use synthetic PUF; no SPDX license identified in the source page. Retain and follow the CMS data disclaimer/user agreement supplied with the release.
+    origin: Synthetic Medicare enrollment and claim-line-like RIF records; no real beneficiary records.
+    destination: data/raw/D03_cms_synthetic
+    access_status: blocked_http_403
+    access_note: CMS collection requests returned HTTP 403 Access Denied from data.cms.gov during this phase; the official user guide was readable but source ZIP was not.
+    acquisition: Manual ZIP from the official collection if no static download URL is exposed.
+    preferred_members: [carrier.csv, outpatient.csv, inpatient.csv, beneficiary_2023.csv]
+    separator: "|"
+    string_columns: [BENE_ID, CLM_ID, HCPCS_CD, LINE_HCPCS_CD, ICD_DGNS_CD, ICD_PRCDR_CD, PRVDR_NUM]
+    currency: USD
+    label_scope: No fraud labels.
+    limitations: Synthetic data have limited inferential value; actual fields, delimiters, charge variables and release contents must be verified from the downloaded dictionary and files.
+
+  D04:
+    name: CMS Medicare NCCI Procedure-to-Procedure Edits, Practitioner
+    source_url: https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits
+    version: 2027 Quarter 1 v330r0, posted 2026-12-01; effective 2027-01-01.
+    license: CMS's AMA CPT license page limits CPT use to authorized CMS-program use within the United States; this project in India is outside those stated terms unless separately licensed.
+    origin: CMS coding edits.
+    destination: data/raw/D04_ncci
+    download_allowed: false
+    access_status: blocked_license_terms
+    access_note: CMS routes the practitioner PTP files through AMA CPT terms restricting use to specified CMS programs within the United States; this project is based in India and has no separate license.
+    link_text_regex: "Practitioner PTP Edits v330r0"
+    official_file_links:
+      - https://www.cms.gov/license/ama?file=%2Ffiles%2Fzip%2Fmedicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip
+      - https://www.cms.gov/license/ama?file=%2Ffiles%2Fzip%2Fmedicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip
+      - https://www.cms.gov/license/ama?file=%2Ffiles%2Fzip%2Fmedicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip
+      - https://www.cms.gov/license/ama?file=%2Ffiles%2Fzip%2Fmedicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip
+    expected_file_count: 4
+    string_columns: [Column1, Column2, HCPCS, CPT, Code1, Code2]
+    currency: null
+    label_scope: No fraud labels; rule reference only.
+    limitations: Keep practitioner setting, column-one/column-two pairs, effective/deletion dates and modifier indicator; a coding edit is not a fraud finding.
+
+  D05:
+    name: CMS ICD-10-CM and ICD-10-PCS code references
+    source_url: https://www.cms.gov/medicare/coding-billing/icd-10-codes
+    version: FY 2023, aligned to the latest CMS synthetic claims beneficiary year cited in the May 2023 guide.
+    license: U.S. Government source; retain version and original code strings.
+    origin: Official versioned diagnosis and inpatient procedure code references.
+    destination: data/raw/D05_icd
+    access_status: acquired
+    downloads:
+      - url: https://www.cms.gov/files/zip/2023-code-descriptions-tabular-order-updated-01/11/2023.zip
+        path: FY2023_ICD10_CM/2023.zip
+      - url: https://www.cms.gov/files/zip/2023-icd-10-pcs-codes-file-updated-01/11/2023.zip
+        path: FY2023_ICD10_PCS/2023.zip
+    string_columns: [ICD10CM, ICD10PCS, Code, DiagnosisCode, ProcedureCode]
+    currency: null
+    label_scope: No fraud labels.
+    limitations: ICD-10-CM diagnosis and ICD-10-PCS inpatient procedure codes are distinct from CPT/HCPCS; D01's historical ICD-9-era fields require a separate versioned reference if mapped.
+
+  D06:
+    name: IndiaClaimGuard / claimcourt-dataset
+    source_url: https://github.com/AniketAslaliya/claimcourt-dataset
+    version: Git commit 3384e59b15893140def6c20860b66ba12ebdc303 (archive acquired 2026-12-02).
+    license: README claims CC BY 4.0; no separate root LICENSE file was visible in the repository listing.
+    origin: Generator-produced synthetic Indian claims; not generated in Phase 1.
+    destination: data/raw/D06_indiaclaimguard
+    access_status: source_repository_acquired_no_generated_dataset
+    repository_url: https://github.com/AniketAslaliya/claimcourt-dataset.git
+    repository_revision: 3384e59b15893140def6c20860b66ba12ebdc303
+    repository_api_url: https://api.github.com/repos/AniketAslaliya/claimcourt-dataset/commits/main
+    repository_archive_template: https://github.com/AniketAslaliya/claimcourt-dataset/archive/{revision}.zip
+    generation_command_sample: python generate_dataset.py
+    generation_command_full: python generate_dataset.py --full
+    generation_deferred_to: Phase 2
+    currency: INR
+    label_scope: Synthetic claim/provider fraud categories; inspect generator implementation before treating each label as a billing event.
+    limitations: README lists phantom_provider and coordinated_ring, not an independently observed service-event table; phantom provider is not phantom service billing.
+
+  D07:
+    name: Health Claims V1 free sample
+    source_url: https://huggingface.co/datasets/quailrobot/health-claims-v1-sample
+    version: Hugging Face revision 935f3392578d3abf9d1af6b061254029fc9ef149 (response header at download).
+    license: CC BY-NC-SA 4.0 (free sample; non-commercial, share-alike).
+    origin: Fully synthetic; author states generated with AI assistance.
+    destination: data/raw/D07_health_claims
+    access_status: acquired
+    downloads:
+      - url: https://huggingface.co/datasets/quailrobot/health-claims-v1-sample/resolve/935f3392578d3abf9d1af6b061254029fc9ef149/claims_sample.csv
+        filename: claims_sample.csv
+    expected_claim_rows: 65190
+    string_columns: [claim_id, provider_id, patient_id, procedure_category, diagnosis_group]
+    currency: USD
+    label_scope: Claim-level is_fraud/fraud_scheme in sample; provider-level labels omitted from sample.
+    limitations: Procedure and diagnosis are synthetic categories, not CPT/ICD codes; no independently observed service-event evidence.
+
+  D08:
+    name: HLT008 Healthcare Claims sample
+    source_url: https://huggingface.co/datasets/xpertsystems/hlt008-sample
+    version: HF revision 7309ddb30e67468748b7aa9182d8517fe28c2f9c (observed on dataset viewer).
+    license: CC BY-NC 4.0.
+    origin: Fully synthetic records; no real members or real NPIs.
+    destination: data/raw/D08_hlt008
+    access_status: acquired
+    hf_repo: xpertsystems/hlt008-sample
+    expected_files: [members.csv, providers.csv, medical_claims.csv, pharmacy_claims.csv, adherence.csv]
+    downloads:
+      - url: https://huggingface.co/datasets/xpertsystems/hlt008-sample/resolve/7309ddb30e67468748b7aa9182d8517fe28c2f9c/members.csv
+        filename: members.csv
+      - url: https://huggingface.co/datasets/xpertsystems/hlt008-sample/resolve/7309ddb30e67468748b7aa9182d8517fe28c2f9c/providers.csv
+        filename: providers.csv
+      - url: https://huggingface.co/datasets/xpertsystems/hlt008-sample/resolve/7309ddb30e67468748b7aa9182d8517fe28c2f9c/medical_claims.csv
+        filename: medical_claims.csv
+      - url: https://huggingface.co/datasets/xpertsystems/hlt008-sample/resolve/7309ddb30e67468748b7aa9182d8517fe28c2f9c/pharmacy_claims.csv
+        filename: pharmacy_claims.csv
+      - url: https://huggingface.co/datasets/xpertsystems/hlt008-sample/resolve/7309ddb30e67468748b7aa9182d8517fe28c2f9c/adherence.csv
+        filename: adherence.csv
+    published_sample_counts: "Locally verified: members 500x44; providers 150x7; medical claims 12,845x54; pharmacy claims 18,310x35; adherence 10,627x7."
+    string_columns: [member_id, claim_id, billing_npi, rendering_npi, cpt_code, primary_icd10_cm, modifier1, modifier2, plan_id]
+    currency: USD
+    label_scope: Synthetic claim-level fraud_label/fraud_pattern_type; categories include upcoding, phantom, unbundling, duplicate and identity theft.
+    limitations: HF dataset viewer fails to unify medical and adherence tables because their columns differ; download and inspect each file separately. Synthetic labels are not real-world prevalence evidence and no independent performed-service table is documented.

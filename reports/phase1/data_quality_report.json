@@ -1,0 +1,471 @@
+{
+  "generated_at_utc": "2026-12-02T09:30:10.818308+00:00",
+  "chunk_size": 100000,
+  "datasets": {
+    "D01": {
+      "name": "Kaggle Healthcare Provider Fraud Detection Analysis",
+      "local_status": "inspected",
+      "acquisition_status": "acquired",
+      "acquisition_note": null,
+      "file_count": 8,
+      "tabular_file_dimensions": {
+        "Test-1542969243754.csv": {
+          "rows": 1353,
+          "columns": 1
+        },
+        "Test_Beneficiarydata-1542969243754.csv": {
+          "rows": 63968,
+          "columns": 25
+        },
+        "Test_Inpatientdata-1542969243754.csv": {
+          "rows": 9551,
+          "columns": 30
+        },
+        "Test_Outpatientdata-1542969243754.csv": {
+          "rows": 125841,
+          "columns": 27
+        },
+        "Train-1542865627584.csv": {
+          "rows": 5410,
+          "columns": 2
+        },
+        "Train_Beneficiarydata-1542865627584.csv": {
+          "rows": 138556,
+          "columns": 25
+        },
+        "Train_Inpatientdata-1542865627584.csv": {
+          "rows": 40474,
+          "columns": 30
+        },
+        "Train_Outpatientdata-1542865627584.csv": {
+          "rows": 517737,
+          "columns": 27
+        }
+      },
+      "files_with_missing_values": {
+        "Test_Beneficiarydata-1542969243754.csv": {
+          "BeneID": 0,
+          "DOB": 0,
+          "DOD": 63394,
+          "Gender": 0,
+          "Race": 0,
+          "RenalDiseaseIndicator": 0,
+          "State": 0,
+          "County": 0,
+          "NoOfMonths_PartACov": 0,
+          "NoOfMonths_PartBCov": 0,
+          "ChronicCond_Alzheimer": 0,
+          "ChronicCond_Heartfailure": 0,
+          "ChronicCond_KidneyDisease": 0,
+          "ChronicCond_Cancer": 0,
+          "ChronicCond_ObstrPulmonary": 0,
+          "ChronicCond_Depression": 0,
+          "ChronicCond_Diabetes": 0,
+          "ChronicCond_IschemicHeart": 0,
+          "ChronicCond_Osteoporasis": 0,
+          "ChronicCond_rheumatoidarthritis": 0,
+          "ChronicCond_stroke": 0,
+          "IPAnnualReimbursementAmt": 0,
+          "IPAnnualDeductibleAmt": 0,
+          "OPAnnualReimbursementAmt": 0,
+          "OPAnnualDeductibleAmt": 0
+        },
+        "Test_Inpatientdata-1542969243754.csv": {
+          "BeneID": 0,
+          "ClaimID": 0,
+          "ClaimStartDt": 0,
+          "ClaimEndDt": 0,
+          "Provider": 0,
+          "InscClaimAmtReimbursed": 0,
+          "AttendingPhysician": 31,
+          "OperatingPhysician": 3962,
+          "OtherPhysician": 8538,
+          "AdmissionDt": 0,
+          "ClmAdmitDiagnosisCode": 0,
+          "DeductibleAmtPaid": 196,
+          "DischargeDt": 0,
+          "DiagnosisGroupCode": 0,
+          "ClmDiagnosisCode_1": 0,
+          "ClmDiagnosisCode_2": 54,
+          "ClmDiagnosisCode_3": 169,
+          "ClmDiagnosisCode_4": 404,
+          "ClmDiagnosisCode_5": 719,
+          "ClmDiagnosisCode_6": 1197,
+          "ClmDiagnosisCode_7": 1736,
+          "ClmDiagnosisCode_8": 2360,
+          "ClmDiagnosisCode_9": 3238,
+          "ClmDiagnosisCode_10": 8664,
+          "ClmProcedureCode_1": 4118,
+          "ClmProcedureCode_2": 8297,
+          "ClmProcedureCode_3": 9328,
+          "ClmProcedureCode_4": 9522,
+          "ClmProcedureCode_5": 9549,
+          "ClmProcedureCode_6": 9551
+        },
+        "Test_Outpatientdata-1542969243754.csv": {
+          "BeneID": 0,
+          "ClaimID": 0,
+          "ClaimStartDt": 0,
+          "ClaimEndDt": 0,
+          "Provider": 0,
+          "InscClaimAmtReimbursed": 0,
+          "AttendingPhysician": 316,
+          "OperatingPhysician": 104237,
+          "OtherPhysician": 78222,
+          "ClmDiagnosisCode_1": 2578,
+          "ClmDiagnosisCode_2": 47731,
+          "ClmDiagnosisCode_3": 76575,
+          "ClmDiagnosisCode_4": 95371,
+          "ClmDiagnosisCode_5": 107875,
+          "ClmDiagnosisCode_6": 114035,
+          "ClmDiagnosisCode_7": 117871,
+          "ClmDiagnosisCode_8": 120310,
+          "ClmDiagnosisCode_9": 122278,
+          "ClmDiagnosisCode_10": 125578,
+          "ClmProcedureCode_1": 125807,
+          "ClmProcedureCode_2": 125832,
+          "ClmProcedureCode_3": 125839,
+          "ClmProcedureCode_4": 125841,
+          "ClmProcedureCode_5": 125841,
+          "ClmProcedureCode_6": 125841,
+          "DeductibleAmtPaid": 0,
+          "ClmAdmitDiagnosisCode": 100036
+        },
+        "Train_Beneficiarydata-1542865627584.csv": {
+          "BeneID": 0,
+          "DOB": 0,
+          "DOD": 137135,
+          "Gender": 0,
+          "Race": 0,
+          "RenalDiseaseIndicator": 0,
+          "State": 0,
+          "County": 0,
+          "NoOfMonths_PartACov": 0,
+          "NoOfMonths_PartBCov": 0,
+          "ChronicCond_Alzheimer": 0,
+          "ChronicCond_Heartfailure": 0,
+          "ChronicCond_KidneyDisease": 0,
+          "ChronicCond_Cancer": 0,
+          "ChronicCond_ObstrPulmonary": 0,
+          "ChronicCond_Depression": 0,
+          "ChronicCond_Diabetes": 0,
+          "ChronicCond_IschemicHeart": 0,
+          "ChronicCond_Osteoporasis": 0,
+          "ChronicCond_rheumatoidarthritis": 0,
+          "ChronicCond_stroke": 0,
+          "IPAnnualReimbursementAmt": 0,
+          "IPAnnualDeductibleAmt": 0,
+          "OPAnnualReimbursementAmt": 0,
+          "OPAnnualDeductibleAmt": 0
+        },
+        "Train_Inpatientdata-1542865627584.csv": {
+          "BeneID": 0,
+          "ClaimID": 0,
+          "ClaimStartDt": 0,
+          "ClaimEndDt": 0,
+          "Provider": 0,
+          "InscClaimAmtReimbursed": 0,
+          "AttendingPhysician": 112,
+          "OperatingPhysician": 16644,
+          "OtherPhysician": 35784,
+          "AdmissionDt": 0,
+          "ClmAdmitDiagnosisCode": 0,
+          "DeductibleAmtPaid": 899,
+          "DischargeDt": 0,
+          "DiagnosisGroupCode": 0,
+          "ClmDiagnosisCode_1": 0,
+          "ClmDiagnosisCode_2": 226,
+          "ClmDiagnosisCode_3": 676,
+          "ClmDiagnosisCode_4": 1534,
+          "ClmDiagnosisCode_5": 2894,
+          "ClmDiagnosisCode_6": 4838,
+          "ClmDiagnosisCode_7": 7258,
+          "ClmDiagnosisCode_8": 9942,
+          "ClmDiagnosisCode_9": 13497,
+          "ClmDiagnosisCode_10": 36547,
+          "ClmProcedureCode_1": 17326,
+          "ClmProcedureCode_2": 35020,
+          "ClmProcedureCode_3": 39509,
+          "ClmProcedureCode_4": 40358,
+          "ClmProcedureCode_5": 40465,
+          "ClmProcedureCode_6": 40474
+        },
+        "Train_Outpatientdata-1542865627584.csv": {
+          "BeneID": 0,
+          "ClaimID": 0,
+          "ClaimStartDt": 0,
+          "ClaimEndDt": 0,
+          "Provider": 0,
+          "InscClaimAmtReimbursed": 0,
+          "AttendingPhysician": 1396,
+          "OperatingPhysician": 427120,
+          "OtherPhysician": 322691,
+          "ClmDiagnosisCode_1": 10453,
+          "ClmDiagnosisCode_2": 195380,
+          "ClmDiagnosisCode_3": 314480,
+          "ClmDiagnosisCode_4": 392141,
+          "ClmDiagnosisCode_5": 443393,
+          "ClmDiagnosisCode_6": 468981,
+          "ClmDiagnosisCode_7": 484776,
+          "ClmDiagnosisCode_8": 494825,
+          "ClmDiagnosisCode_9": 502899,
+          "ClmDiagnosisCode_10": 516654,
+          "ClmProcedureCode_1": 517575,
+          "ClmProcedureCode_2": 517701,
+          "ClmProcedureCode_3": 517733,
+          "ClmProcedureCode_4": 517735,
+          "ClmProcedureCode_5": 517737,
+          "ClmProcedureCode_6": 517737,
+          "DeductibleAmtPaid": 0,
+          "ClmAdmitDiagnosisCode": 412312
+        }
+      },
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    },
+    "D02": {
+      "name": "Medicare Physician & Other Practitioners by Provider and Service, 2024",
+      "local_status": "no_local_files",
+      "acquisition_status": "blocked_http_403",
+      "acquisition_note": "Direct CSV and data dictionary/API requests returned HTTP 403 Access Denied from data.cms.gov during this phase; Data.gov catalog metadata was readable.",
+      "file_count": 0,
+      "tabular_file_dimensions": {},
+      "files_with_missing_values": {},
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    },
+    "D03": {
+      "name": "CMS Synthetic Medicare Enrollment, Fee-for-Service Claims and PDE PUFs",
+      "local_status": "no_local_files",
+      "acquisition_status": "blocked_http_403",
+      "acquisition_note": "CMS collection requests returned HTTP 403 Access Denied from data.cms.gov during this phase; the official user guide was readable but source ZIP was not.",
+      "file_count": 0,
+      "tabular_file_dimensions": {},
+      "files_with_missing_values": {},
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    },
+    "D04": {
+      "name": "CMS Medicare NCCI Procedure-to-Procedure Edits, Practitioner",
+      "local_status": "no_local_files",
+      "acquisition_status": "blocked_license_terms",
+      "acquisition_note": "CMS routes the practitioner PTP files through AMA CPT terms restricting use to specified CMS programs within the United States; this project is based in India and has no separate license.",
+      "file_count": 0,
+      "tabular_file_dimensions": {},
+      "files_with_missing_values": {},
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    },
+    "D05": {
+      "name": "CMS ICD-10-CM and ICD-10-PCS code references",
+      "local_status": "inspected",
+      "acquisition_status": "acquired",
+      "acquisition_note": null,
+      "file_count": 2,
+      "tabular_file_dimensions": {
+        "icd10cm_codes_2023.txt": {
+          "rows": 73674,
+          "columns": 2
+        },
+        "icd10cm_codes_addenda_2023.txt": {
+          "rows": 51,
+          "columns": 3
+        },
+        "icd10cm_order_2023.txt": {
+          "rows": 96795,
+          "columns": 5
+        },
+        "icd10cm_order_addenda_2023.txt": {
+          "rows": 66,
+          "columns": 5
+        },
+        "codes_addenda_2023.txt": {
+          "rows": 34,
+          "columns": 3
+        },
+        "icd10pcs_codes_2023.txt": {
+          "rows": 78530,
+          "columns": 2
+        }
+      },
+      "files_with_missing_values": {},
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    },
+    "D06": {
+      "name": "IndiaClaimGuard / claimcourt-dataset",
+      "local_status": "source_repository_acquired_no_generated_dataset",
+      "acquisition_status": "source_repository_acquired_no_generated_dataset",
+      "acquisition_note": null,
+      "file_count": 47,
+      "tabular_file_dimensions": {},
+      "files_with_missing_values": {},
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    },
+    "D07": {
+      "name": "Health Claims V1 free sample",
+      "local_status": "inspected",
+      "acquisition_status": "acquired",
+      "acquisition_note": null,
+      "file_count": 1,
+      "tabular_file_dimensions": {
+        "claims_sample.csv": {
+          "rows": 65190,
+          "columns": 10
+        }
+      },
+      "files_with_missing_values": {
+        "claims_sample.csv": {
+          "claim_id": 0,
+          "provider_id": 0,
+          "patient_id": 0,
+          "service_date": 0,
+          "procedure_category": 0,
+          "severity": 0,
+          "diagnosis_group": 0,
+          "billed_amount": 0,
+          "fraud_scheme": 63677,
+          "is_fraud": 0
+        }
+      },
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    },
+    "D08": {
+      "name": "HLT008 Healthcare Claims sample",
+      "local_status": "inspected",
+      "acquisition_status": "acquired",
+      "acquisition_note": null,
+      "file_count": 5,
+      "tabular_file_dimensions": {
+        "adherence.csv": {
+          "rows": 10627,
+          "columns": 7
+        },
+        "medical_claims.csv": {
+          "rows": 12845,
+          "columns": 54
+        },
+        "members.csv": {
+          "rows": 500,
+          "columns": 44
+        },
+        "pharmacy_claims.csv": {
+          "rows": 18310,
+          "columns": 35
+        },
+        "providers.csv": {
+          "rows": 150,
+          "columns": 7
+        }
+      },
+      "files_with_missing_values": {
+        "medical_claims.csv": {
+          "claim_id": 0,
+          "member_id": 0,
+          "claim_type": 0,
+          "service_date_from": 0,
+          "service_date_to": 0,
+          "adjudication_date": 0,
+          "plan_id": 0,
+          "rendering_npi": 0,
+          "billing_npi": 0,
+          "provider_specialty": 0,
+          "network_status": 0,
+          "primary_icd10_cm": 0,
+          "dx2": 0,
+          "dx3": 12845,
+          "dx4": 12845,
+          "dx5": 12845,
+          "drg_code": 10914,
+          "drg_type": 10914,
+          "mdc_code": 10914,
+          "length_of_stay": 0,
+          "poa_flag": 10914,
+          "cpt_code": 0,
+          "cpt_category": 0,
+          "modifier1": 12845,
+          "modifier2": 12845,
+          "revenue_code": 7041,
+          "place_of_service": 0,
+          "pos_description": 0,
+          "service_units": 0,
+          "billed_amount": 0,
+          "allowed_amount": 0,
+          "paid_amount": 0,
+          "member_deductible": 0,
+          "member_copay": 0,
+          "member_coinsurance": 0,
+          "member_oop": 0,
+          "cob_amount": 0,
+          "claim_status": 0,
+          "denial_code_carc": 11559,
+          "denial_reason_desc": 12845,
+          "auth_required_flag": 0,
+          "auth_number": 12845,
+          "er_flag": 0,
+          "preventive_flag": 0,
+          "elective_flag": 0,
+          "high_cost_flag": 0,
+          "readmission_flag_30d": 0,
+          "fraud_label": 0,
+          "fraud_pattern_type": 12198,
+          "hedis_bcs": 0,
+          "hedis_col": 0,
+          "hedis_cdc_a1c": 0,
+          "hedis_awv": 0,
+          "hedis_depression": 0
+        },
+        "members.csv": {
+          "member_id": 0,
+          "age": 0,
+          "age_band": 2,
+          "sex": 0,
+          "race_ethnicity": 0,
+          "state": 0,
+          "zip_code": 0,
+          "payer_type": 0,
+          "plan_type": 0,
+          "income_band": 0,
+          "dual_eligible_flag": 0,
+          "lis_flag": 0,
+          "hcc_risk_score": 0,
+          "n_chronic_conditions": 0,
+          "enrollment_start": 0,
+          "enrollment_end": 0,
+          "care_management_flag": 0,
+          "ccw_ami": 0,
+          "ccw_alzheimer": 0,
+          "ccw_anemia": 0,
+          "ccw_asthma": 0,
+          "ccw_atrialfib": 0,
+          "ccw_cataract": 0,
+          "ccw_chrnkidn": 0,
+          "ccw_copd": 0,
+          "ccw_chf": 0,
+          "ccw_diabetes": 0,
+          "ccw_deprssion": 0,
+          "ccw_hyperl": 0,
+          "ccw_hyperp": 0,
+          "ccw_ihd": 0,
+          "ccw_mo_diabetes": 0,
+          "ccw_osteoprs": 0,
+          "ccw_ra_oa": 0,
+          "ccw_stroke_tia": 0,
+          "ccw_cancer_colorectal": 0,
+          "ccw_cancer_endometrial": 0,
+          "ccw_cancer_lung": 0,
+          "ccw_cancer_prostate": 0,
+          "ccw_cancer_breast": 0,
+          "ccw_glaucoma": 0,
+          "ccw_hip_fracture": 0,
+          "ccw_hipvteib": 0,
+          "ccw_bnign_prostate": 0
+        }
+      },
+      "files_with_duplicate_records": {},
+      "inspection_errors": []
+    }
+  }
+}

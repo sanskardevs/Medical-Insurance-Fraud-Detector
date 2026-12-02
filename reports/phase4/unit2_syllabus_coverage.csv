@@ -1,0 +1,28 @@
+unit,requirement,status,evidence
+II,Patsy design matrices,Implemented and executed,design_matrix_summary.json
+II,Exact billed_amt ~ C(specialty) * C(cpt_code) + patient_complexity formula,Implemented and executed,design_matrix_summary.json
+II,"Treatment contrasts, main effects, categorical interaction",Implemented and executed,design_matrix_summary.json
+II,Training-frozen levels and held-out build_design_matrices,Implemented and executed,statistical_predictions/*.parquet
+II,Unknown categories and unseen specialty-code pairs,Implemented and reported,design_matrix_summary.json
+II,Statsmodels OLS and HC3 standard errors,Implemented and executed,ols_summary.txt
+II,Internal studentized training diagnostics,Implemented and executed,residual_diagnostics.json
+II,Training-scaled held-out residuals,Implemented and executed,statistical_predictions/*.parquet
+II,"Residual distribution, fitted/actual plots and heteroskedasticity diagnostic",Implemented and executed,figures/
+II,"SimpleImputer, StandardScaler, OneHotEncoder, ColumnTransformer, Pipeline",Implemented and executed,categorical_encoding_demo.json
+II,Isolation Forest without labels,Implemented and executed,provider_model_metrics.csv
+II,LOF novelty detection on unseen providers,Implemented and executed,provider_model_metrics.csv
+II,Validation-CDF anomaly ensemble,Implemented and executed,models/unit2/*/D01/ensemble_normalization.json
+II,Logistic Regression supervised baseline,Implemented and executed,provider_model_metrics.csv
+II,HistGradientBoosting supervised baseline,Implemented and executed,provider_model_metrics.csv
+II,Prevalence baseline and provider classification metrics,Implemented and executed,provider_model_metrics.csv
+II,Validation-selected thresholds frozen before test,Implemented and executed,threshold_selection.json
+II,"D01 provider-level features, validated merges and split audit",Implemented and executed,feature_dictionary.csv; split_validation.json
+II,Track C line and claim upcoding metrics,Implemented and executed,synthetic_subtype_metrics.csv
+II,Unit I time-aware documentation rule for phantom review,Implemented and executed,*_documentation_rule_summary.json
+II,Synthetic external simulation robustness,Implemented and executed,synthetic_subtype_metrics.csv
+II,Model save/load prediction consistency,Implemented and tested,model_artifact_manifest.json
+II,Common unit execution entry point,Implemented,run_pipeline.py
+I,OOP claim audit engine,Previously implemented in Phase 3,docs/UNIT1_IMPLEMENTATION.md
+III,"NumPy peer z-score matrices, reduceat and guvectorize",Pending later phase,
+IV,"Graph traversal, njit and 40-million-line benchmark",Pending later phase,
+V,"Spark, wheel, Keras, PyTorch, FastAPI and React",Pending later phase,

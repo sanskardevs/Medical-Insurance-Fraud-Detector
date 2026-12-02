@@ -1,0 +1,28 @@
+{
+  "allocated_bytes": 1600000000,
+  "benchmark_body_seconds": 4.548391083000752,
+  "chunk_count": 400,
+  "chunk_size": 100000,
+  "deterministic_samples_match": true,
+  "dtype_itemsize_bytes": 40,
+  "full_chunk_regeneration_check": "PASS",
+  "instructor_acceptance_of_synthetic_evidence": "UNCONFIRMED",
+  "memmap_logical_bytes": 1600000000,
+  "peak_process_rss_bytes": 3320889344,
+  "record_count": 40000000,
+  "reproduction_command": "PYTHONPATH=src .venv-phase2/bin/python reports/unit4_40m_benchmark/run_isolated_benchmark.py --confirm-large-workload --chunk-size 100000",
+  "source_reports": [
+    "reports/unit4_40m_benchmark/execution_summary.md",
+    "benchmark_results.csv",
+    "storage_verification.json",
+    "aggregation_results.json",
+    "memory_usage.json",
+    "authorization_status.json"
+  ],
+  "status": "completed_in_separate_authorized_local_execution",
+  "synthetic_benchmark_only": true,
+  "total_billed_cents": 4099987732020,
+  "total_service_units": 180000000,
+  "used_for_model_training": false,
+  "verification_status": "PASS"
+}

@@ -1,0 +1,65 @@
+schema_version: 1
+scope: Unit IV out-of-core storage, parallel summaries and provider-patient graph traversal
+source_policy:
+  academic_source: SYNTH
+  currencies: [USD]
+  procedure_code_system: DEMO
+  benchmark_data_is_model_input: false
+  benchmark_data_are_real_claims: false
+profiles:
+  pilot:
+    claim_lines: 12175
+    providers: 500
+    patients: 10000
+  main:
+    claim_lines: 122007
+    providers: 500
+    patients: 10000
+  external_validation:
+    claim_lines: 24485
+    providers: 300
+    patients: 5000
+storage:
+  structured_claim_line_itemsize_bytes: 40
+  date_origin: 1970-01-01
+  chunk_size_records: 100000
+  maximum_chunk_size_records: 500000
+  hdf5_compression: gzip
+  hdf5_compression_level: 4
+  hdf5_shuffle: true
+  hdf5_hierarchy: [/claims, /lines, /provider_features, /graph, /metadata]
+benchmark_profiles:
+  - record_count: 10000
+    seed: 31415
+    providers: 500
+    patients: 1000
+    status: run
+  - record_count: 1000000
+    seed: 31415
+    providers: 5000
+    patients: 100000
+    status: run
+  - record_count: 40000000
+    seed: 271828
+    providers: 50000
+    patients: 1000000
+    status: completed_in_separate_authorized_local_execution
+    expected_raw_memmap_bytes: 1600000000
+    requires_local_confirmation_flag: true
+    requires_nonempty_instructor_acceptance_record: false
+    instructor_acceptance_of_synthetic_evidence: unconfirmed
+    evidence: reports/unit4_40m_benchmark/execution_summary.md
+graph:
+  representation: CSR
+  provider_node_namespace: provider
+  patient_node_namespace: patient
+  deduplicate_provider_patient_edges: true
+  preserve_encounter_counts_as_edge_weight: true
+  historical_snapshot_partition: train
+  historical_graph_uses_heldout_edges: false
+  graph_components_are_fraud_labels: false
+  max_patient_degree_for_pair_expansion: 200
+  max_pair_expansions: 2000000
+parallel:
+  numba_parallel: true
+  repetitions: 3

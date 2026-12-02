@@ -1,0 +1,10 @@
+group_id,specialty,cpt_code,setting,observation_id,billed_amt,units,currency,fixture_note
+0,FM,DEMO-001,office,N0A,100.0,1,USD,ordinary peer value
+0,FM,DEMO-001,office,N0B,120.0,2,USD,ordinary peer value
+0,FM,DEMO-001,office,N0C,140.0,1,USD,ordinary peer value
+2,IM,DEMO-003,office,N2A,80.0,1,USD,zero-variance peer group
+2,IM,DEMO-003,office,N2B,80.0,1,USD,zero-variance peer group
+3,IM,DEMO-004,outpatient_hospital,N3A,250.0,1,USD,single-observation small peer group
+5,CARD,DEMO-011,office,N5A,200.0,2,USD,small peer group
+6,ORTHO,DEMO-021,inpatient,N6A,100.0,1,USD,legitimate high-value observation
+6,ORTHO,DEMO-021,inpatient,N6B,2500.0,1,USD,legitimate high-value observation

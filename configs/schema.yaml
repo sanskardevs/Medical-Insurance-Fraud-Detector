@@ -1,0 +1,38 @@
+schema_version: 2
+currency_policy: Keep USD and INR tracks separate; never convert without an explicit exchange-rate vintage and purpose.
+source_namespace_policy: Identifiers are unique only within their named source and cohort unless a documented crosswalk exists.
+model_feature_truth_policy:
+  labels_and_latent_truth: data/labels or profile audit_labels directories; never merge into model_features.
+  provider_and_patient_ids: Join and split keys only; excluded from Track C formula feature tables.
+  forbidden_observable_columns:
+    - is_fraud
+    - is_upcoding
+    - is_phantom_billing
+    - is_duplicate_billing
+    - is_ring_related
+    - primary_scenario
+    - fraud_scheme
+    - fraud_pattern_type
+    - potential_fraud
+    - ring_id
+    - is_ring_member
+    - service_occurred
+    - performed_code
+    - performed_units
+    - truth_provenance
+    - duplicate_group_id
+tables:
+  claim_lines:
+    required: [source, claim_id, line_id, provider_id, patient_id, service_date, specialty, code_system, cpt_code, units, billed_amt, currency]
+    note: Source-specific grain; D01 melted code slots are never represented as billed lines.
+  claims:
+    required: [source, claim_id, provider_id, patient_id, claim_start_date, claim_end_date, currency, reimbursed_amt, billed_amt]
+  patient_complexity_history:
+    required: [source, patient_id, feature_asof, chronic_condition_count, complexity_score, patient_complexity, feature_provenance]
+    time_rule: Every feature_asof must precede linked service_date.
+  provider_labels:
+    note: D01 PotentialFraud is provider-level only. Never propagate to claims.
+  synthetic_code_system:
+    name: DEMO
+    code_prefix: DEMO-
+    status: Fictional academic identifiers, not CPT/HCPCS and not copied from licensed references.

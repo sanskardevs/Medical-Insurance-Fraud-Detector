@@ -1,0 +1,13 @@
+feature,unit,definition
+"source","SYNTH","Source-local Track C profile; never pooled with external labels."
+"provider_id","provider identifier","Join key only; excluded from fitted feature vectors."
+"feature_asof","timestamp","Latest permitted service date in this graph snapshot."
+"observation_start / observation_end","timestamps","Observed graph input period."
+"graph_degree","count","Unique patient neighbors after provider-patient edge deduplication."
+"encounter_count","count","Sum of observed service_count edge weights."
+"shared_patient_count","count","Unique patient neighbors connected to more than one provider."
+"shared_patient_ratio","ratio","Shared patients divided by unique patient neighbors; zero when degree is zero."
+"peer_provider_count","count","Distinct other providers reachable through at least one shared patient."
+"mean_patient_degree / max_patient_degree","count","Mean and maximum provider degree among the provider's patient neighbors."
+"component_size / component_provider_count / component_patient_count","count","Connectivity context from the source-local bipartite graph; not a fraud label."
+"claim_line_count / claim_count / total_billed_cents","count / integer cents","Observed claim volume and submitted charges in this snapshot only."

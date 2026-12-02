@@ -1,0 +1,110 @@
+{
+  "profiles": {
+    "main": {
+      "current_or_future_period_excluded": true,
+      "inserted_missing_months_filled_as_zero": 0,
+      "missing_period_semantics": "No observed synthetic claim in a calendar month is represented as zero after explicit reindexing.",
+      "period_count": 17,
+      "period_end": "2025-05-01",
+      "period_start": "2024-01-01",
+      "profile": "main",
+      "provider_identifier_exposed": false,
+      "provider_selection": "highest training-period claim count; identifier omitted from output",
+      "rolling_mean": [
+        17.0,
+        17.666666666666668,
+        14.333333333333334,
+        11.333333333333334,
+        11.666666666666666,
+        12.0,
+        14.333333333333334,
+        14.0,
+        17.333333333333332,
+        16.0,
+        15.333333333333334,
+        14.666666666666666,
+        14.333333333333334,
+        14.333333333333334
+      ],
+      "rolling_population_standard_deviation": [
+        0.816496580927726,
+        0.4714045207910317,
+        4.4969125210773475,
+        4.714045207910316,
+        5.185449728701348,
+        4.96655480858378,
+        4.109609335312651,
+        3.7416573867739413,
+        1.699673171197595,
+        3.559026084010437,
+        3.2998316455372216,
+        2.6246692913372702,
+        3.0912061651652345,
+        3.0912061651652345
+      ],
+      "rolling_window_shape": [
+        14,
+        3
+      ],
+      "shares_memory": true,
+      "status": "COMPLETE",
+      "target_month_count": 14,
+      "view_writeable": false,
+      "window_construction": "sliding_window_view over (window_size + 1) months; first three months summarize the following target month.",
+      "window_size_prior_months": 3
+    },
+    "pilot": {
+      "current_or_future_period_excluded": true,
+      "inserted_missing_months_filled_as_zero": 3,
+      "missing_period_semantics": "No observed synthetic claim in a calendar month is represented as zero after explicit reindexing.",
+      "period_count": 17,
+      "period_end": "2025-05-01",
+      "period_start": "2024-01-01",
+      "profile": "pilot",
+      "provider_identifier_exposed": false,
+      "provider_selection": "highest training-period claim count; identifier omitted from output",
+      "rolling_mean": [
+        2.6666666666666665,
+        2.3333333333333335,
+        2.0,
+        1.0,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.6666666666666667,
+        1.6666666666666667,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        1.6666666666666667
+      ],
+      "rolling_population_standard_deviation": [
+        1.247219128924647,
+        1.699673171197595,
+        1.4142135623730951,
+        1.4142135623730951,
+        1.247219128924647,
+        1.247219128924647,
+        0.9428090415820634,
+        0.9428090415820634,
+        0.0,
+        0.0,
+        0.4714045207910317,
+        0.816496580927726,
+        0.816496580927726,
+        0.4714045207910317
+      ],
+      "rolling_window_shape": [
+        14,
+        3
+      ],
+      "shares_memory": true,
+      "status": "COMPLETE",
+      "target_month_count": 14,
+      "view_writeable": false,
+      "window_construction": "sliding_window_view over (window_size + 1) months; first three months summarize the following target month.",
+      "window_size_prior_months": 3
+    }
+  }
+}

@@ -1,0 +1,45 @@
+=== DataFrame.explain('formatted') ===
+== Physical Plan ==
+* Project (3)
++- * ColumnarToRow (2)
+   +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [9]: [specialty#5418, cpt_code#5419, provider_id#5420, charge_per_service#5425, peer_count#5429L, peer_mean#5430, peer_std#5432, service_year#5435, setting#5436]
+Batched: true
+Location: InMemoryFileIndex [file:./data/processed/unit5/spark_features/main/provider_procedure_cells_partitioned]
+PartitionFilters: [isnotnull(service_year#5435), isnotnull(setting#5436), (service_year#5435 = 2025), (setting#5436 = office)]
+ReadSchema: struct<specialty:string,cpt_code:string,provider_id:string,charge_per_service:double,peer_count:bigint,peer_mean:double,peer_std:double>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [9]: [specialty#5418, cpt_code#5419, provider_id#5420, charge_per_service#5425, peer_count#5429L, peer_mean#5430, peer_std#5432, service_year#5435, setting#5436]
+
+(3) Project [codegen id : 1]
+Output [9]: [provider_id#5420, specialty#5418, cpt_code#5419, service_year#5435, setting#5436, charge_per_service#5425, peer_count#5429L, peer_mean#5430, peer_std#5432]
+Input [9]: [specialty#5418, cpt_code#5419, provider_id#5420, charge_per_service#5425, peer_count#5429L, peer_mean#5430, peer_std#5432, service_year#5435, setting#5436]
+
+
+
+=== DataFrame.explain('extended') ===
+== Parsed Logical Plan ==
+'Project ['provider_id, 'specialty, 'cpt_code, 'service_year, 'setting, 'charge_per_service, 'peer_count, 'peer_mean, 'peer_std]
++- Filter ((service_year#5435 = 2025) AND (setting#5436 = office))
+   +- Relation [specialty#5418,cpt_code#5419,provider_id#5420,line_count#5421L,claim_count#5422L,total_billed_cents#5423L,service_units#5424L,charge_per_service#5425,all_peer_count#5426L,all_peer_mean#5427,all_peer_variance#5428,peer_count#5429L,peer_mean#5430,peer_variance#5431,peer_std#5432,peer_z_score#5433,peer_status#5434,service_year#5435,setting#5436] parquet
+
+== Analyzed Logical Plan ==
+provider_id: string, specialty: string, cpt_code: string, service_year: int, setting: string, charge_per_service: double, peer_count: bigint, peer_mean: double, peer_std: double
+Project [provider_id#5420, specialty#5418, cpt_code#5419, service_year#5435, setting#5436, charge_per_service#5425, peer_count#5429L, peer_mean#5430, peer_std#5432]
++- Filter ((service_year#5435 = 2025) AND (setting#5436 = office))
+   +- Relation [specialty#5418,cpt_code#5419,provider_id#5420,line_count#5421L,claim_count#5422L,total_billed_cents#5423L,service_units#5424L,charge_per_service#5425,all_peer_count#5426L,all_peer_mean#5427,all_peer_variance#5428,peer_count#5429L,peer_mean#5430,peer_variance#5431,peer_std#5432,peer_z_score#5433,peer_status#5434,service_year#5435,setting#5436] parquet
+
+== Optimized Logical Plan ==
+Project [provider_id#5420, specialty#5418, cpt_code#5419, service_year#5435, setting#5436, charge_per_service#5425, peer_count#5429L, peer_mean#5430, peer_std#5432]
++- Filter ((isnotnull(service_year#5435) AND isnotnull(setting#5436)) AND ((service_year#5435 = 2025) AND (setting#5436 = office)))
+   +- Relation [specialty#5418,cpt_code#5419,provider_id#5420,line_count#5421L,claim_count#5422L,total_billed_cents#5423L,service_units#5424L,charge_per_service#5425,all_peer_count#5426L,all_peer_mean#5427,all_peer_variance#5428,peer_count#5429L,peer_mean#5430,peer_variance#5431,peer_std#5432,peer_z_score#5433,peer_status#5434,service_year#5435,setting#5436] parquet
+
+== Physical Plan ==
+*(1) Project [provider_id#5420, specialty#5418, cpt_code#5419, service_year#5435, setting#5436, charge_per_service#5425, peer_count#5429L, peer_mean#5430, peer_std#5432]
++- *(1) ColumnarToRow
+   +- FileScan parquet [specialty#5418,cpt_code#5419,provider_id#5420,charge_per_service#5425,peer_count#5429L,peer_mean#5430,peer_std#5432,service_year#5435,setting#5436] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:./data/..., PartitionFilters: [isnotnull(service_year#5435), isnotnull(setting#5436), (service_year#5435 = 2025), (setting#5436..., PushedFilters: [], ReadSchema: struct<specialty:string,cpt_code:string,provider_id:string,charge_per_service:double,peer_count:b...
+

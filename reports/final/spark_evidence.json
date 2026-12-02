@@ -1,0 +1,176 @@
+{
+  "catalyst_plan": "reports/final/catalyst_execution_plan.txt",
+  "environment": {
+    "execution_mode": "single-host local[2]; not a multi-machine cluster",
+    "input_and_output_files": "Generated synthetic Parquet inputs and outputs remain local and are excluded from publication.",
+    "java_version": "25.0.4",
+    "python_version": "3.12.16",
+    "spark_version": "4.3.0"
+  },
+  "profiles": {
+    "main": {
+      "catalyst_plan_checks": {
+        "exchange_visible": false,
+        "extended_plan_captured": true,
+        "filter_visible": true,
+        "formatted_plan_captured": true,
+        "parquet_scan_visible": true,
+        "partition_pruning_visible": true,
+        "projection_visible": true
+      },
+      "execution": {
+        "chronological_training_lines": 86667,
+        "dataframe_aggregations": [
+          "count",
+          "countDistinct",
+          "sum",
+          "mean",
+          "population variance",
+          "population standard deviation"
+        ],
+        "dataframe_join": "claim lines to chronological split by claim_id and line_id",
+        "elapsed_seconds": 13.551599207996333,
+        "input_claim_lines": 122007,
+        "master": "local[2]",
+        "partition_columns": [
+          "service_year",
+          "setting"
+        ],
+        "provider_procedure_cells": 58590,
+        "provider_rows": 500,
+        "rdd_actions": [
+          "count",
+          "collect on 500 provider aggregates"
+        ],
+        "rdd_provider_aggregate_count": 500,
+        "rdd_transformations": [
+          "filter",
+          "map",
+          "reduceByKey"
+        ],
+        "shuffle_partitions": 4,
+        "spark_sql_specialty_groups": 10,
+        "spark_version": "4.3.0"
+      },
+      "pandas_parity": {
+        "floating_fields_close": {
+          "charge_per_service": true,
+          "peer_mean": true,
+          "peer_std": true,
+          "peer_variance": true,
+          "peer_z_score": true
+        },
+        "floating_fields_max_abs_diff": {
+          "charge_per_service": 0.0,
+          "peer_mean": 2.2737367544323206e-13,
+          "peer_std": 9.982265014585323e-12,
+          "peer_variance": 8.731149137020111e-11,
+          "peer_z_score": 9.237055564881302e-14
+        },
+        "floating_tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-10
+        },
+        "group_keys_exact": true,
+        "integer_fields_exact": {
+          "all_peer_count": true,
+          "claim_count": true,
+          "line_count": true,
+          "peer_count": true,
+          "service_units": true,
+          "total_billed_cents": true
+        },
+        "passed": true,
+        "provider_procedure_group_count_pandas": 58590,
+        "provider_procedure_group_count_spark": 58590,
+        "source_training_line_count": 86667
+      }
+    },
+    "pilot": {
+      "catalyst_plan_checks": {
+        "exchange_visible": false,
+        "extended_plan_captured": true,
+        "filter_visible": true,
+        "formatted_plan_captured": true,
+        "parquet_scan_visible": true,
+        "partition_pruning_visible": true,
+        "projection_visible": true
+      },
+      "execution": {
+        "chronological_training_lines": 8599,
+        "dataframe_aggregations": [
+          "count",
+          "countDistinct",
+          "sum",
+          "mean",
+          "population variance",
+          "population standard deviation"
+        ],
+        "dataframe_join": "claim lines to chronological split by claim_id and line_id",
+        "elapsed_seconds": 7.069601208000677,
+        "input_claim_lines": 12175,
+        "master": "local[2]",
+        "partition_columns": [
+          "service_year",
+          "setting"
+        ],
+        "provider_procedure_cells": 8136,
+        "provider_rows": 500,
+        "rdd_actions": [
+          "count",
+          "collect on 500 provider aggregates"
+        ],
+        "rdd_provider_aggregate_count": 500,
+        "rdd_transformations": [
+          "filter",
+          "map",
+          "reduceByKey"
+        ],
+        "shuffle_partitions": 4,
+        "spark_sql_specialty_groups": 10,
+        "spark_version": "4.3.0"
+      },
+      "pandas_parity": {
+        "floating_fields_close": {
+          "charge_per_service": true,
+          "peer_mean": true,
+          "peer_std": true,
+          "peer_variance": true,
+          "peer_z_score": true
+        },
+        "floating_fields_max_abs_diff": {
+          "charge_per_service": 0.0,
+          "peer_mean": 2.2737367544323206e-13,
+          "peer_std": 4.5832782014088025e-11,
+          "peer_variance": 7.73070496506989e-11,
+          "peer_z_score": 8.526512829121202e-14
+        },
+        "floating_tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-10
+        },
+        "group_keys_exact": true,
+        "integer_fields_exact": {
+          "all_peer_count": true,
+          "claim_count": true,
+          "line_count": true,
+          "peer_count": true,
+          "service_units": true,
+          "total_billed_cents": true
+        },
+        "passed": true,
+        "provider_procedure_group_count_pandas": 8136,
+        "provider_procedure_group_count_spark": 8136,
+        "source_training_line_count": 8599
+      }
+    }
+  },
+  "report_scope": "Sanitized summary of the Phase 7 Spark executions; source file and local environment paths are omitted.",
+  "source_reports": [
+    "reports/phase7/spark_summary_main.json",
+    "reports/phase7/spark_summary_pilot.json",
+    "reports/phase7/spark_parity_main.json",
+    "reports/phase7/spark_parity_pilot.json",
+    "reports/phase7/spark_execution_plan.txt"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "charge_per_service_matches_pandas": true,
+  "integer_group_totals_and_units_match_pandas": true,
+  "profiles": {
+    "main": {
+      "known_answer_fixture": {
+        "aggregation_definition": "sum integer billed cents / sum valid positive units; expected fixture totals computed from its billed_amt and units fields",
+        "empty_expected_groups": [
+          1,
+          4
+        ],
+        "group_zero_point_charge_mean": 120.0,
+        "group_zero_sample_standard_deviation": 20.0,
+        "known_answer_provider_procedure_aggregates": 5,
+        "parity": true,
+        "present_group_ids": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "source_file": "data/synthetic/numerical_fixtures/grouped_charge_values.csv"
+      },
+      "policy": "All eligible financial lines are summed in integer cents and positive integer service units before converting the rate to USD.",
+      "profile_groupby_parity": {
+        "charge_per_service_absolute_tolerance_usd": 1e-12,
+        "charge_per_service_parity": true,
+        "input_lines": 122007,
+        "integer_totals_counts_exact": true,
+        "invalid_lines_excluded": 0,
+        "pandas_groupby_rows": 75958,
+        "profile": "main",
+        "provider_procedure_groups": 75958,
+        "total_billed_cents": 4211613038,
+        "total_service_units": 156032,
+        "valid_lines": 122007
+      }
+    },
+    "pilot": {
+      "known_answer_fixture": {
+        "aggregation_definition": "sum integer billed cents / sum valid positive units; expected fixture totals computed from its billed_amt and units fields",
+        "empty_expected_groups": [
+          1,
+          4
+        ],
+        "group_zero_point_charge_mean": 120.0,
+        "group_zero_sample_standard_deviation": 20.0,
+        "known_answer_provider_procedure_aggregates": 5,
+        "parity": true,
+        "present_group_ids": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "source_file": "data/synthetic/numerical_fixtures/grouped_charge_values.csv"
+      },
+      "policy": "All eligible financial lines are summed in integer cents and positive integer service units before converting the rate to USD.",
+      "profile_groupby_parity": {
+        "charge_per_service_absolute_tolerance_usd": 1e-12,
+        "charge_per_service_parity": true,
+        "input_lines": 12175,
+        "integer_totals_counts_exact": true,
+        "invalid_lines_excluded": 0,
+        "pandas_groupby_rows": 11429,
+        "profile": "pilot",
+        "provider_procedure_groups": 11429,
+        "total_billed_cents": 419750954,
+        "total_service_units": 15542,
+        "valid_lines": 12175
+      }
+    }
+  }
+}

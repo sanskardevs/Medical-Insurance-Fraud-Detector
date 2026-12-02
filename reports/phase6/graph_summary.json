@@ -1,0 +1,1859 @@
+{
+  "profiles": {
+    "external_validation": {
+      "benchmark": {
+        "adjacency_entries": 23804,
+        "bfs_python_numba_parity": true,
+        "node_count": 5300,
+        "numba_thread_count": 10,
+        "numba_threading_layer": "workqueue",
+        "parallel_diagnostics_path": "reports/phase6/numba_parallel_diagnostics/300_providers.txt",
+        "parallelization_evidence": true,
+        "patient_count": 5000,
+        "process_peak_rss_bytes": 396640256,
+        "provider_count": 300,
+        "repetitions": 3,
+        "summary_python_numba_parallel_parity": true,
+        "summary_python_numba_serial_parity": true,
+        "unique_bipartite_edges": 11902
+      },
+      "benchmark_operations": [
+        {
+          "compilation_seconds": 0.0,
+          "numerical_parity": true,
+          "operation": "connected_components_python",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.003150791999360081
+        },
+        {
+          "compilation_seconds": 0.055170457999338396,
+          "numerical_parity": true,
+          "operation": "connected_components_numba_njit",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 4.124999395571649e-05
+        },
+        {
+          "compilation_seconds": 0.0,
+          "numerical_parity": true,
+          "operation": "provider_summaries_python",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.006866125004307833
+        },
+        {
+          "compilation_seconds": 0.16946050000115065,
+          "numerical_parity": true,
+          "operation": "provider_summaries_numba_serial",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.00013575000048149377
+        },
+        {
+          "compilation_seconds": 0.5693654999995488,
+          "numerical_parity": true,
+          "operation": "provider_summaries_numba_parallel",
+          "parallelization_evidence": true,
+          "thread_count": 10,
+          "warm_median_seconds": 0.00016849999519763514
+        }
+      ],
+      "dataset_origin": "existing Track C fictional DEMO/ USD synthetic claim data; no data regeneration",
+      "full_period_descriptive": {
+        "adjacency_entries": 23804,
+        "component_count": 399,
+        "component_semantics": "Observed shared-patient connectivity; components are not evidence of fraud or billing rings.",
+        "component_size_frequency": {
+          "1": 398,
+          "4902": 1
+        },
+        "csr_file": "data/processed/unit4/graph/external_validation/full_period_csr.npz",
+        "csr_validation": {
+          "adjacency_entries": 23804,
+          "all_edges_cross_namespaces": true,
+          "isolated_nodes": 398,
+          "node_count": 5300,
+          "patient_nodes": 5000,
+          "provider_nodes": 300,
+          "reciprocal_edges": true,
+          "unique_bipartite_edges": 11902,
+          "valid": true
+        },
+        "features_file": "data/processed/unit4/provider_features/external_validation_full_period.parquet",
+        "graph_memory_bytes": 333356,
+        "isolated_nodes": 398,
+        "largest_components": [
+          {
+            "component_id": 0,
+            "node_count": 4902,
+            "patient_count": 4602,
+            "provider_count": 300
+          },
+          {
+            "component_id": 124,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 126,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 127,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 128,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 129,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 130,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 131,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 132,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 133,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 134,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 135,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 136,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 137,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 138,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 139,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 140,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 141,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 142,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 143,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          }
+        ],
+        "largest_shared_patient_pairs": [
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000163",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000243",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000018",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000268",
+            "shared_patient_count": 7
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000125",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000135",
+            "shared_patient_count": 6
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000100",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000260",
+            "shared_patient_count": 6
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000170",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000250",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000104",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000294",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000224",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000284",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000170",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000210",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000105",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000125",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000239",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000299",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000184",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000244",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000165",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000225",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000062",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000142",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000022",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000202",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000015",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000105",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000088",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000268",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000081",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000281",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000200",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000260",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000065",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000265",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000156",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000166",
+            "shared_patient_count": 5
+          }
+        ],
+        "node_count": 5300,
+        "observation_end": "2025-12-31",
+        "observation_start": "2024-01-01",
+        "patient_count": 5000,
+        "patient_ids_reversible": true,
+        "provider_count": 300,
+        "provider_ids_reversible": true,
+        "shared_patient_pair_summary": {
+          "max_pair_expansions": 2000000,
+          "max_patient_degree_for_pair_expansion": 200,
+          "pair_expansions_processed": 15959,
+          "pair_expansions_skipped": 0,
+          "patients_skipped_by_pair_expansion_bound": 0,
+          "provider_pairs_with_shared_patients": 12519
+        },
+        "unique_bipartite_edges": 11902
+      },
+      "generated_at_utc": "2026-12-02T16:46:35.935228+00:00",
+      "historical_feature_semantics": "Features use only claim IDs assigned to the chronological training partition; full-period graph is descriptive and retrospective.",
+      "historical_train_only": {
+        "adjacency_entries": 18400,
+        "component_count": 718,
+        "component_semantics": "Observed shared-patient connectivity; components are not evidence of fraud or billing rings.",
+        "component_size_frequency": {
+          "1": 717,
+          "4583": 1
+        },
+        "csr_file": "data/processed/unit4/graph/external_validation/historical_train_only_csr.npz",
+        "csr_validation": {
+          "adjacency_entries": 18400,
+          "all_edges_cross_namespaces": true,
+          "isolated_nodes": 717,
+          "node_count": 5300,
+          "patient_nodes": 5000,
+          "provider_nodes": 300,
+          "reciprocal_edges": true,
+          "unique_bipartite_edges": 9200,
+          "valid": true
+        },
+        "feature_asof": "2025-05-31",
+        "features_file": "data/processed/unit4/provider_features/external_validation_historical_train_only.parquet",
+        "future_edges_used": 0,
+        "graph_memory_bytes": 268508,
+        "heldout_claim_ids_used": 0,
+        "heldout_min_service_date": "2025-06-01",
+        "isolated_nodes": 717,
+        "largest_components": [
+          {
+            "component_id": 0,
+            "node_count": 4583,
+            "patient_count": 4283,
+            "provider_count": 300
+          },
+          {
+            "component_id": 224,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 244,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 243,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 242,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 241,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 240,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 239,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 238,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 237,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 236,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 235,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 234,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 233,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 232,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 231,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 230,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 229,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 228,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 227,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          }
+        ],
+        "largest_shared_patient_pairs": [
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000163",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000243",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000022",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000152",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000079",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000209",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000018",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000268",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000125",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000135",
+            "shared_patient_count": 5
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000126",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000246",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000040",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000300",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000117",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000267",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000100",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000250",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000192",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000202",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000088",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000268",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000041",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000241",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000184",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000244",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000072",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000292",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000084",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000131",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000200",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000240",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000169",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000199",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000239",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000299",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000114",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000244",
+            "shared_patient_count": 4
+          },
+          {
+            "provider_id_a": "SYNTH_EXTERNAL_VALIDATION-P000205",
+            "provider_id_b": "SYNTH_EXTERNAL_VALIDATION-P000265",
+            "shared_patient_count": 4
+          }
+        ],
+        "node_count": 5300,
+        "observation_end": "2025-05-31",
+        "observation_start": "2024-01-01",
+        "patient_count": 5000,
+        "patient_ids_reversible": true,
+        "provider_count": 300,
+        "provider_ids_reversible": true,
+        "ring_labels_or_hidden_truth_used": false,
+        "shared_patient_pair_summary": {
+          "max_pair_expansions": 2000000,
+          "max_patient_degree_for_pair_expansion": 200,
+          "pair_expansions_processed": 9159,
+          "pair_expansions_skipped": 0,
+          "patients_skipped_by_pair_expansion_bound": 0,
+          "provider_pairs_with_shared_patients": 7852
+        },
+        "strictly_before_heldout": true,
+        "train_claim_line_count": 17427,
+        "unique_bipartite_edges": 9200
+      },
+      "input_rows": {
+        "full_period_claim_headers": 20000,
+        "full_period_lines": 24485,
+        "full_period_source_edges": 11902,
+        "patients_in_master": 5000,
+        "providers_in_master": 300
+      },
+      "numba": {
+        "bfs_and_serial_parallel_summary_parity": true,
+        "parallel_diagnostics_path": "reports/phase6/numba_parallel_diagnostics/300_providers.txt",
+        "parallelization_evidence": true,
+        "thread_count": 10,
+        "threading_layer": "workqueue",
+        "version": "0.68.1"
+      },
+      "profile": "external_validation",
+      "provider_holdout_semantics": "The full-period graph is transductive/descriptive. Historical feature snapshots contain only training-period edges; provider holdout labels are not inputs.",
+      "source": "SYNTH"
+    },
+    "main": {
+      "benchmark": {
+        "adjacency_entries": 98920,
+        "bfs_python_numba_parity": true,
+        "node_count": 10500,
+        "numba_thread_count": 10,
+        "numba_threading_layer": "workqueue",
+        "parallel_diagnostics_path": "reports/phase6/numba_parallel_diagnostics/500_providers.txt",
+        "parallelization_evidence": true,
+        "patient_count": 10000,
+        "process_peak_rss_bytes": 538771456,
+        "provider_count": 500,
+        "repetitions": 3,
+        "summary_python_numba_parallel_parity": true,
+        "summary_python_numba_serial_parity": true,
+        "unique_bipartite_edges": 49460
+      },
+      "benchmark_operations": [
+        {
+          "compilation_seconds": 0.0,
+          "numerical_parity": true,
+          "operation": "connected_components_python",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.010367874994699378
+        },
+        {
+          "compilation_seconds": 0.05415250000078231,
+          "numerical_parity": true,
+          "operation": "connected_components_numba_njit",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.0001119579974329099
+        },
+        {
+          "compilation_seconds": 0.0,
+          "numerical_parity": true,
+          "operation": "provider_summaries_python",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.040053165997960605
+        },
+        {
+          "compilation_seconds": 0.17378562499652617,
+          "numerical_parity": true,
+          "operation": "provider_summaries_numba_serial",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.0008487919985782355
+        },
+        {
+          "compilation_seconds": 0.581313875001797,
+          "numerical_parity": true,
+          "operation": "provider_summaries_numba_parallel",
+          "parallelization_evidence": true,
+          "thread_count": 10,
+          "warm_median_seconds": 0.00028279200341785327
+        }
+      ],
+      "dataset_origin": "existing Track C fictional DEMO/ USD synthetic claim data; no data regeneration",
+      "full_period_descriptive": {
+        "adjacency_entries": 98920,
+        "component_count": 90,
+        "component_semantics": "Observed shared-patient connectivity; components are not evidence of fraud or billing rings.",
+        "component_size_frequency": {
+          "1": 89,
+          "10411": 1
+        },
+        "csr_file": "data/processed/unit4/graph/main/full_period_csr.npz",
+        "csr_validation": {
+          "adjacency_entries": 98920,
+          "all_edges_cross_namespaces": true,
+          "isolated_nodes": 89,
+          "node_count": 10500,
+          "patient_nodes": 10000,
+          "provider_nodes": 500,
+          "reciprocal_edges": true,
+          "unique_bipartite_edges": 49460,
+          "valid": true
+        },
+        "features_file": "data/processed/unit4/provider_features/main_full_period.parquet",
+        "graph_memory_bytes": 1281548,
+        "isolated_nodes": 89,
+        "largest_components": [
+          {
+            "component_id": 0,
+            "node_count": 10411,
+            "patient_count": 9911,
+            "provider_count": 500
+          },
+          {
+            "component_id": 22,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 24,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 25,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 26,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 27,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 28,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 29,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 30,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 31,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 32,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 33,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 34,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 35,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 36,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 37,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 38,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 39,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 40,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 41,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          }
+        ],
+        "largest_shared_patient_pairs": [
+          {
+            "provider_id_a": "SYNTH_MAIN-P000111",
+            "provider_id_b": "SYNTH_MAIN-P000161",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000044",
+            "provider_id_b": "SYNTH_MAIN-P000184",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000195",
+            "provider_id_b": "SYNTH_MAIN-P000485",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000028",
+            "provider_id_b": "SYNTH_MAIN-P000338",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000338",
+            "provider_id_b": "SYNTH_MAIN-P000488",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000262",
+            "provider_id_b": "SYNTH_MAIN-P000472",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000055",
+            "provider_id_b": "SYNTH_MAIN-P000195",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000279",
+            "provider_id_b": "SYNTH_MAIN-P000309",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000047",
+            "provider_id_b": "SYNTH_MAIN-P000277",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000133",
+            "provider_id_b": "SYNTH_MAIN-P000323",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000409",
+            "provider_id_b": "SYNTH_MAIN-P000479",
+            "shared_patient_count": 12
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000188",
+            "provider_id_b": "SYNTH_MAIN-P000388",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000214",
+            "provider_id_b": "SYNTH_MAIN-P000284",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000064",
+            "provider_id_b": "SYNTH_MAIN-P000444",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000318",
+            "provider_id_b": "SYNTH_MAIN-P000338",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000093",
+            "provider_id_b": "SYNTH_MAIN-P000443",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000214",
+            "provider_id_b": "SYNTH_MAIN-P000444",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000382",
+            "provider_id_b": "SYNTH_MAIN-P000422",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000288",
+            "provider_id_b": "SYNTH_MAIN-P000388",
+            "shared_patient_count": 11
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000190",
+            "provider_id_b": "SYNTH_MAIN-P000400",
+            "shared_patient_count": 11
+          }
+        ],
+        "node_count": 10500,
+        "observation_end": "2025-12-31",
+        "observation_start": "2024-01-01",
+        "patient_count": 10000,
+        "patient_ids_reversible": true,
+        "provider_count": 500,
+        "provider_ids_reversible": true,
+        "shared_patient_pair_summary": {
+          "max_pair_expansions": 2000000,
+          "max_patient_degree_for_pair_expansion": 200,
+          "pair_expansions_processed": 149935,
+          "pair_expansions_skipped": 0,
+          "patients_skipped_by_pair_expansion_bound": 0,
+          "provider_pairs_with_shared_patients": 79861
+        },
+        "unique_bipartite_edges": 49460
+      },
+      "generated_at_utc": "2026-12-02T16:46:27.585203+00:00",
+      "historical_feature_semantics": "Features use only claim IDs assigned to the chronological training partition; full-period graph is descriptive and retrospective.",
+      "historical_train_only": {
+        "adjacency_entries": 75230,
+        "component_count": 203,
+        "component_semantics": "Observed shared-patient connectivity; components are not evidence of fraud or billing rings.",
+        "component_size_frequency": {
+          "1": 202,
+          "10298": 1
+        },
+        "csr_file": "data/processed/unit4/graph/main/historical_train_only_csr.npz",
+        "csr_validation": {
+          "adjacency_entries": 75230,
+          "all_edges_cross_namespaces": true,
+          "isolated_nodes": 202,
+          "node_count": 10500,
+          "patient_nodes": 10000,
+          "provider_nodes": 500,
+          "reciprocal_edges": true,
+          "unique_bipartite_edges": 37615,
+          "valid": true
+        },
+        "feature_asof": "2025-05-31",
+        "features_file": "data/processed/unit4/provider_features/main_historical_train_only.parquet",
+        "future_edges_used": 0,
+        "graph_memory_bytes": 997268,
+        "heldout_claim_ids_used": 0,
+        "heldout_min_service_date": "2025-06-01",
+        "isolated_nodes": 202,
+        "largest_components": [
+          {
+            "component_id": 0,
+            "node_count": 10298,
+            "patient_count": 9798,
+            "provider_count": 500
+          },
+          {
+            "component_id": 63,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 73,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 72,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 71,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 70,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 69,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 68,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 67,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 66,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 65,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 64,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 62,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 50,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 61,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 60,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 59,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 58,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 57,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 56,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          }
+        ],
+        "largest_shared_patient_pairs": [
+          {
+            "provider_id_a": "SYNTH_MAIN-P000055",
+            "provider_id_b": "SYNTH_MAIN-P000195",
+            "shared_patient_count": 10
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000127",
+            "provider_id_b": "SYNTH_MAIN-P000357",
+            "shared_patient_count": 9
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000029",
+            "provider_id_b": "SYNTH_MAIN-P000319",
+            "shared_patient_count": 9
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000051",
+            "provider_id_b": "SYNTH_MAIN-P000431",
+            "shared_patient_count": 9
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000105",
+            "provider_id_b": "SYNTH_MAIN-P000255",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000149",
+            "provider_id_b": "SYNTH_MAIN-P000469",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000111",
+            "provider_id_b": "SYNTH_MAIN-P000161",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000279",
+            "provider_id_b": "SYNTH_MAIN-P000309",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000214",
+            "provider_id_b": "SYNTH_MAIN-P000444",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000021",
+            "provider_id_b": "SYNTH_MAIN-P000161",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000309",
+            "provider_id_b": "SYNTH_MAIN-P000449",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000055",
+            "provider_id_b": "SYNTH_MAIN-P000465",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000153",
+            "provider_id_b": "SYNTH_MAIN-P000173",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000064",
+            "provider_id_b": "SYNTH_MAIN-P000444",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000244",
+            "provider_id_b": "SYNTH_MAIN-P000404",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000122",
+            "provider_id_b": "SYNTH_MAIN-P000292",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000214",
+            "provider_id_b": "SYNTH_MAIN-P000284",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000028",
+            "provider_id_b": "SYNTH_MAIN-P000128",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000084",
+            "provider_id_b": "SYNTH_MAIN-P000214",
+            "shared_patient_count": 8
+          },
+          {
+            "provider_id_a": "SYNTH_MAIN-P000382",
+            "provider_id_b": "SYNTH_MAIN-P000422",
+            "shared_patient_count": 8
+          }
+        ],
+        "node_count": 10500,
+        "observation_end": "2025-05-31",
+        "observation_start": "2024-01-01",
+        "patient_count": 10000,
+        "patient_ids_reversible": true,
+        "provider_count": 500,
+        "provider_ids_reversible": true,
+        "ring_labels_or_hidden_truth_used": false,
+        "shared_patient_pair_summary": {
+          "max_pair_expansions": 2000000,
+          "max_patient_degree_for_pair_expansion": 200,
+          "pair_expansions_processed": 83596,
+          "pair_expansions_skipped": 0,
+          "patients_skipped_by_pair_expansion_bound": 0,
+          "provider_pairs_with_shared_patients": 55687
+        },
+        "strictly_before_heldout": true,
+        "train_claim_line_count": 86667,
+        "unique_bipartite_edges": 37615
+      },
+      "input_rows": {
+        "full_period_claim_headers": 100000,
+        "full_period_lines": 122007,
+        "full_period_source_edges": 49460,
+        "patients_in_master": 10000,
+        "providers_in_master": 500
+      },
+      "numba": {
+        "bfs_and_serial_parallel_summary_parity": true,
+        "parallel_diagnostics_path": "reports/phase6/numba_parallel_diagnostics/500_providers.txt",
+        "parallelization_evidence": true,
+        "thread_count": 10,
+        "threading_layer": "workqueue",
+        "version": "0.68.1"
+      },
+      "profile": "main",
+      "provider_holdout_semantics": "The full-period graph is transductive/descriptive. Historical feature snapshots contain only training-period edges; provider holdout labels are not inputs.",
+      "source": "SYNTH"
+    },
+    "pilot": {
+      "benchmark": {
+        "adjacency_entries": 16190,
+        "bfs_python_numba_parity": true,
+        "node_count": 10500,
+        "numba_thread_count": 10,
+        "numba_threading_layer": "workqueue",
+        "parallel_diagnostics_path": "reports/phase6/numba_parallel_diagnostics/500_providers.txt",
+        "parallelization_evidence": true,
+        "patient_count": 10000,
+        "process_peak_rss_bytes": 366379008,
+        "provider_count": 500,
+        "repetitions": 3,
+        "summary_python_numba_parallel_parity": true,
+        "summary_python_numba_serial_parity": true,
+        "unique_bipartite_edges": 8095
+      },
+      "benchmark_operations": [
+        {
+          "compilation_seconds": 0.0,
+          "numerical_parity": true,
+          "operation": "connected_components_python",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.004298833999200724
+        },
+        {
+          "compilation_seconds": 0.05430704099853756,
+          "numerical_parity": true,
+          "operation": "connected_components_numba_njit",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 4.591699689626694e-05
+        },
+        {
+          "compilation_seconds": 0.0,
+          "numerical_parity": true,
+          "operation": "provider_summaries_python",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 0.004009165997558739
+        },
+        {
+          "compilation_seconds": 0.16805412500252714,
+          "numerical_parity": true,
+          "operation": "provider_summaries_numba_serial",
+          "parallelization_evidence": false,
+          "thread_count": 1,
+          "warm_median_seconds": 6.654099706793204e-05
+        },
+        {
+          "compilation_seconds": 0.5737739999967744,
+          "numerical_parity": true,
+          "operation": "provider_summaries_numba_parallel",
+          "parallelization_evidence": true,
+          "thread_count": 10,
+          "warm_median_seconds": 0.00016437500016763806
+        }
+      ],
+      "dataset_origin": "existing Track C fictional DEMO/ USD synthetic claim data; no data regeneration",
+      "full_period_descriptive": {
+        "adjacency_entries": 16190,
+        "component_count": 4307,
+        "component_semantics": "Observed shared-patient connectivity; components are not evidence of fraud or billing rings.",
+        "component_size_frequency": {
+          "1": 4304,
+          "13": 1,
+          "3": 1,
+          "6180": 1
+        },
+        "csr_file": "data/processed/unit4/graph/pilot/full_period_csr.npz",
+        "csr_validation": {
+          "adjacency_entries": 16190,
+          "all_edges_cross_namespaces": true,
+          "isolated_nodes": 4304,
+          "node_count": 10500,
+          "patient_nodes": 10000,
+          "provider_nodes": 500,
+          "reciprocal_edges": true,
+          "unique_bipartite_edges": 8095,
+          "valid": true
+        },
+        "features_file": "data/processed/unit4/provider_features/pilot_full_period.parquet",
+        "graph_memory_bytes": 288788,
+        "isolated_nodes": 4304,
+        "largest_components": [
+          {
+            "component_id": 0,
+            "node_count": 6180,
+            "patient_count": 5682,
+            "provider_count": 498
+          },
+          {
+            "component_id": 1,
+            "node_count": 13,
+            "patient_count": 12,
+            "provider_count": 1
+          },
+          {
+            "component_id": 2,
+            "node_count": 3,
+            "patient_count": 2,
+            "provider_count": 1
+          },
+          {
+            "component_id": 1438,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1432,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1433,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1434,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1435,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1436,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1437,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1439,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1430,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1440,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1441,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1442,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1443,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1444,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1431,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1428,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1429,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          }
+        ],
+        "largest_shared_patient_pairs": [
+          {
+            "provider_id_a": "SYNTH_PILOT-P000030",
+            "provider_id_b": "SYNTH_PILOT-P000470",
+            "shared_patient_count": 3
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000018",
+            "provider_id_b": "SYNTH_PILOT-P000158",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000220",
+            "provider_id_b": "SYNTH_PILOT-P000470",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000219",
+            "provider_id_b": "SYNTH_PILOT-P000359",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000219",
+            "provider_id_b": "SYNTH_PILOT-P000307",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000016",
+            "provider_id_b": "SYNTH_PILOT-P000196",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000125",
+            "provider_id_b": "SYNTH_PILOT-P000465",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000273",
+            "provider_id_b": "SYNTH_PILOT-P000493",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000033",
+            "provider_id_b": "SYNTH_PILOT-P000433",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000021",
+            "provider_id_b": "SYNTH_PILOT-P000291",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000363",
+            "provider_id_b": "SYNTH_PILOT-P000393",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000213",
+            "provider_id_b": "SYNTH_PILOT-P000393",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000019",
+            "provider_id_b": "SYNTH_PILOT-P000339",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000049",
+            "provider_id_b": "SYNTH_PILOT-P000366",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000119",
+            "provider_id_b": "SYNTH_PILOT-P000421",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000169",
+            "provider_id_b": "SYNTH_PILOT-P000478",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000363",
+            "provider_id_b": "SYNTH_PILOT-P000415",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000222",
+            "provider_id_b": "SYNTH_PILOT-P000492",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000129",
+            "provider_id_b": "SYNTH_PILOT-P000209",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000129",
+            "provider_id_b": "SYNTH_PILOT-P000229",
+            "shared_patient_count": 2
+          }
+        ],
+        "node_count": 10500,
+        "observation_end": "2025-12-31",
+        "observation_start": "2024-01-01",
+        "patient_count": 10000,
+        "patient_ids_reversible": true,
+        "provider_count": 500,
+        "provider_ids_reversible": true,
+        "shared_patient_pair_summary": {
+          "max_pair_expansions": 2000000,
+          "max_patient_degree_for_pair_expansion": 200,
+          "pair_expansions_processed": 3180,
+          "pair_expansions_skipped": 0,
+          "patients_skipped_by_pair_expansion_bound": 0,
+          "provider_pairs_with_shared_patients": 3097
+        },
+        "unique_bipartite_edges": 8095
+      },
+      "generated_at_utc": "2026-12-02T16:47:04.129916+00:00",
+      "historical_feature_semantics": "Features use only claim IDs assigned to the chronological training partition; full-period graph is descriptive and retrospective.",
+      "historical_train_only": {
+        "adjacency_entries": 12150,
+        "component_count": 5338,
+        "component_semantics": "Observed shared-patient connectivity; components are not evidence of fraud or billing rings.",
+        "component_size_frequency": {
+          "1": 5332,
+          "3": 1,
+          "5": 1,
+          "5136": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "csr_file": "data/processed/unit4/graph/pilot/historical_train_only_csr.npz",
+        "csr_validation": {
+          "adjacency_entries": 12150,
+          "all_edges_cross_namespaces": true,
+          "isolated_nodes": 5332,
+          "node_count": 10500,
+          "patient_nodes": 10000,
+          "provider_nodes": 500,
+          "reciprocal_edges": true,
+          "unique_bipartite_edges": 6075,
+          "valid": true
+        },
+        "feature_asof": "2025-05-31",
+        "features_file": "data/processed/unit4/provider_features/pilot_historical_train_only.parquet",
+        "future_edges_used": 0,
+        "graph_memory_bytes": 240308,
+        "heldout_claim_ids_used": 0,
+        "heldout_min_service_date": "2025-06-01",
+        "isolated_nodes": 5332,
+        "largest_components": [
+          {
+            "component_id": 0,
+            "node_count": 5136,
+            "patient_count": 4641,
+            "provider_count": 495
+          },
+          {
+            "component_id": 2,
+            "node_count": 9,
+            "patient_count": 8,
+            "provider_count": 1
+          },
+          {
+            "component_id": 3,
+            "node_count": 8,
+            "patient_count": 7,
+            "provider_count": 1
+          },
+          {
+            "component_id": 1,
+            "node_count": 7,
+            "patient_count": 6,
+            "provider_count": 1
+          },
+          {
+            "component_id": 5,
+            "node_count": 5,
+            "patient_count": 4,
+            "provider_count": 1
+          },
+          {
+            "component_id": 4,
+            "node_count": 3,
+            "patient_count": 2,
+            "provider_count": 1
+          },
+          {
+            "component_id": 1783,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1775,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1776,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1777,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1778,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1779,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1780,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1781,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1782,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1786,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1784,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1785,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1773,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          },
+          {
+            "component_id": 1787,
+            "node_count": 1,
+            "patient_count": 1,
+            "provider_count": 0
+          }
+        ],
+        "largest_shared_patient_pairs": [
+          {
+            "provider_id_a": "SYNTH_PILOT-P000273",
+            "provider_id_b": "SYNTH_PILOT-P000493",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000030",
+            "provider_id_b": "SYNTH_PILOT-P000470",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000018",
+            "provider_id_b": "SYNTH_PILOT-P000158",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000093",
+            "provider_id_b": "SYNTH_PILOT-P000133",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000049",
+            "provider_id_b": "SYNTH_PILOT-P000366",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000172",
+            "provider_id_b": "SYNTH_PILOT-P000308",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000117",
+            "provider_id_b": "SYNTH_PILOT-P000457",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000222",
+            "provider_id_b": "SYNTH_PILOT-P000492",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000010",
+            "provider_id_b": "SYNTH_PILOT-P000340",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000058",
+            "provider_id_b": "SYNTH_PILOT-P000428",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000009",
+            "provider_id_b": "SYNTH_PILOT-P000429",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000026",
+            "provider_id_b": "SYNTH_PILOT-P000370",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000325",
+            "provider_id_b": "SYNTH_PILOT-P000415",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000252",
+            "provider_id_b": "SYNTH_PILOT-P000392",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000152",
+            "provider_id_b": "SYNTH_PILOT-P000197",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000138",
+            "provider_id_b": "SYNTH_PILOT-P000238",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000041",
+            "provider_id_b": "SYNTH_PILOT-P000111",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000123",
+            "provider_id_b": "SYNTH_PILOT-P000333",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000033",
+            "provider_id_b": "SYNTH_PILOT-P000433",
+            "shared_patient_count": 2
+          },
+          {
+            "provider_id_a": "SYNTH_PILOT-P000001",
+            "provider_id_b": "SYNTH_PILOT-P000051",
+            "shared_patient_count": 2
+          }
+        ],
+        "node_count": 10500,
+        "observation_end": "2025-05-31",
+        "observation_start": "2024-01-01",
+        "patient_count": 10000,
+        "patient_ids_reversible": true,
+        "provider_count": 500,
+        "provider_ids_reversible": true,
+        "ring_labels_or_hidden_truth_used": false,
+        "shared_patient_pair_summary": {
+          "max_pair_expansions": 2000000,
+          "max_patient_degree_for_pair_expansion": 200,
+          "pair_expansions_processed": 1757,
+          "pair_expansions_skipped": 0,
+          "patients_skipped_by_pair_expansion_bound": 0,
+          "provider_pairs_with_shared_patients": 1736
+        },
+        "strictly_before_heldout": true,
+        "train_claim_line_count": 8599,
+        "unique_bipartite_edges": 6075
+      },
+      "input_rows": {
+        "full_period_claim_headers": 10000,
+        "full_period_lines": 12175,
+        "full_period_source_edges": 8095,
+        "patients_in_master": 10000,
+        "providers_in_master": 500
+      },
+      "numba": {
+        "bfs_and_serial_parallel_summary_parity": true,
+        "parallel_diagnostics_path": "reports/phase6/numba_parallel_diagnostics/500_providers.txt",
+        "parallelization_evidence": true,
+        "thread_count": 10,
+        "threading_layer": "workqueue",
+        "version": "0.68.1"
+      },
+      "profile": "pilot",
+      "provider_holdout_semantics": "The full-period graph is transductive/descriptive. Historical feature snapshots contain only training-period edges; provider holdout labels are not inputs.",
+      "source": "SYNTH"
+    }
+  }
+}

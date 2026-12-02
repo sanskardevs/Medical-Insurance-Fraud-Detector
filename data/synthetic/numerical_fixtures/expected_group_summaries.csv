@@ -1,0 +1,8 @@
+group_id,expected_count,expected_mean,expected_sample_std,case
+0,3,120.0,20.0,three-row group
+1,0,,,empty group; no procedure observations
+2,2,80.0,0.0,zero variance
+3,1,250.0,,single observation; variance undefined
+4,0,,,missing procedure group
+5,1,200.0,,small peer group
+6,2,1300.0,1697.0562748477141,legitimate high-value observation; not a fraud label

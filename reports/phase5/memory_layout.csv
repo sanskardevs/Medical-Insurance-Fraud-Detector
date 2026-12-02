@@ -1,0 +1,9 @@
+profile,stratum_specialty,service_year,setting,order,operation,rows,columns,dtype,itemsize,strides,nbytes,c_contiguous,f_contiguous,median_seconds,repetitions,inner_loops,result_parity,missing_cells_for_timing_filled_with_zero
+pilot,General Surgery,2025,office,C,row_sum,50,59,float64,8,"[472, 8]",23600,True,False,2.827500138664618e-06,7,50,True,True
+pilot,General Surgery,2025,office,C,column_sum,50,59,float64,8,"[472, 8]",23600,True,False,2.863340050680563e-06,7,50,True,True
+pilot,General Surgery,2025,office,F,row_sum,50,59,float64,8,"[8, 400]",23600,False,True,2.9516599897760898e-06,7,50,True,True
+pilot,General Surgery,2025,office,F,column_sum,50,59,float64,8,"[8, 400]",23600,False,True,2.738320035859942e-06,7,50,True,True
+main,General Surgery,2025,office,C,row_sum,50,60,float64,8,"[480, 8]",24000,True,False,2.761659998213872e-06,7,50,True,True
+main,General Surgery,2025,office,C,column_sum,50,60,float64,8,"[480, 8]",24000,True,False,2.7983399922959505e-06,7,50,True,True
+main,General Surgery,2025,office,F,row_sum,50,60,float64,8,"[8, 400]",24000,False,True,2.9533200722653417e-06,7,50,True,True
+main,General Surgery,2025,office,F,column_sum,50,60,float64,8,"[8, 400]",24000,False,True,2.7391800540499388e-06,7,50,True,True

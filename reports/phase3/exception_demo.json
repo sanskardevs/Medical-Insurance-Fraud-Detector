@@ -1,0 +1,18 @@
+{
+  "SYNTH:pilot": {
+    "context": {
+      "claim_id": "STRICT-DEMO-CLAIM",
+      "line_ids": [
+        "1",
+        "2"
+      ],
+      "rule_id": "SYNTH_PILOT-DEMO-EDIT-001"
+    },
+    "exception_type": "NCCIProcedureEditError",
+    "message": "An active incompatible pair matched a fictional procedure-edit fixture.",
+    "official_ncci_claim": false,
+    "reason_code": "NCCI_DEMO_ACTIVE_PAIR",
+    "reference_origin": "Fictional academic test fixture; unofficial and not CMS NCCI.",
+    "status": "EXPECTED_EXCEPTION_CAPTURED"
+  }
+}

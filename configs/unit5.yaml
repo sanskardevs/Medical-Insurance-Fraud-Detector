@@ -1,0 +1,46 @@
+schema_version: 1
+scope: Unit V PySpark, packaging, Keras and PyTorch
+environment:
+  python: "3.12.16"
+  isolation: .venv-phase7
+  spark_master: local[2]
+  java_major: 25
+  java_home_setup: 'export JAVA_HOME="$(/usr/libexec/java_home -v 25)"'
+  cpu_only: true
+profiles:
+  pilot:
+    claim_lines: 12175
+    providers: 500
+    run_spark: true
+    run_trackc_classifier: true
+  main:
+    claim_lines: 122007
+    providers: 500
+    run_spark: true
+    run_trackc_classifier: true
+  external_validation:
+    supported_by_spark: true
+    neural_evaluation: false
+processing:
+  chronological_reference_partition: train
+  provider_peer_unit: provider-specialty-procedure-year-setting
+  provider_weighting: equal
+  variance: population
+  minimum_other_peers: 5
+  money_storage: integer_cents
+  output_partition_columns: [service_year, setting]
+  maximum_driver_collection: provider_level_aggregates_only
+track_c:
+  target: synthetic billing_ring_labels.parquet provider membership
+  split_manifest: data/splits/{profile}_provider_groups.csv
+  historical_graph_snapshot: historical_train_only
+  graph_cutoff: "2025-05-31"
+  graph_evaluation_mode: transductive
+  forbidden_predictors:
+    - provider_id
+    - patient_id
+    - claim_id
+    - ring_id
+    - group_key
+    - component_id
+    - ring_member

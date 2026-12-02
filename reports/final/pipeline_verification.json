@@ -1,0 +1,138 @@
+{
+  "benchmark_40m_run": false,
+  "blocked_units": [],
+  "configuration": {
+    "path": "configs/unit5.yaml",
+    "sha256": "f0bbeb3fdb6c42573802f48d83d3f2d2d953d98e62757beb50cf2c75b83affd9"
+  },
+  "datasets_downloaded_or_regenerated": false,
+  "elapsed_seconds": 0.006959958001971245,
+  "executed_units": [],
+  "execution_record": "reports/pipeline_runs/all_pilot_20261202T182933345470Z.json",
+  "failed_units": [],
+  "generated_at_utc": "2026-12-02T18:29:33.345583+00:00",
+  "implemented_units_dispatched": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "missing_artifact_units": [],
+  "pending_units": [],
+  "profile": "pilot",
+  "reused_units": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "servers_started": false,
+  "status": "complete",
+  "step_results": [
+    {
+      "elapsed_seconds": 0.00012058400170644745,
+      "execution_mode": "verified_artifact_reuse",
+      "name": "Unit 1 verified artifacts reused",
+      "status": "reused",
+      "unit": 1,
+      "validation": {
+        "checked_artifacts": [
+          "data/processed/unit1_pipeline/SYNTH/pilot/audit_results.parquet",
+          "data/processed/unit1_pipeline/SYNTH/pilot/execution_metadata.json"
+        ],
+        "missing_or_invalid": [],
+        "profile": "pilot",
+        "unit": 1,
+        "verified": true
+      }
+    },
+    {
+      "elapsed_seconds": 0.00350333299866179,
+      "execution_mode": "verified_artifact_reuse",
+      "name": "Unit 2 verified artifacts reused",
+      "status": "reused",
+      "unit": 2,
+      "validation": {
+        "checked_artifacts": [
+          "reports/phase4/profiles/pilot/statistics_execution_summary.json",
+          "reports/phase4/profiles/pilot/provider_model_summary.json",
+          "reports/phase4/profiles/pilot/regression_metrics.csv",
+          "reports/phase4/profiles/pilot/provider_model_metrics.csv",
+          "reports/phase4/profiles/pilot/design_matrix_summary.json",
+          "reports/phase4/profiles/pilot/threshold_selection.json",
+          "reports/phase4/profiles/pilot/model_artifact_manifest.json"
+        ],
+        "missing_or_invalid": [],
+        "profile": "pilot",
+        "unit": 2,
+        "verified": true
+      }
+    },
+    {
+      "elapsed_seconds": 0.00017045900312950835,
+      "execution_mode": "verified_artifact_reuse",
+      "name": "Unit 3 verified artifacts reused",
+      "status": "reused",
+      "unit": 3,
+      "validation": {
+        "checked_artifacts": [
+          "reports/phase5/execution_summary.md",
+          "reports/phase5/profiles/pilot/numerical_parity.json",
+          "reports/phase5/profiles/pilot/aggregation_parity.json",
+          "data/processed/unit3/pilot/unit3_execution_summary.json",
+          "data/processed/unit3/pilot/divergence_scores/historical_claim_lines_validation_test.parquet"
+        ],
+        "missing_or_invalid": [],
+        "profile": "pilot",
+        "unit": 3,
+        "verified": true
+      }
+    },
+    {
+      "elapsed_seconds": 0.0008987920009531081,
+      "execution_mode": "verified_artifact_reuse",
+      "name": "Unit 4 verified artifacts reused",
+      "status": "reused",
+      "unit": 4,
+      "validation": {
+        "checked_artifacts": [
+          "reports/phase6/graph_summary.json",
+          "reports/phase6/storage_roundtrip.json",
+          "data/processed/unit4/graph/pilot/graph_summary.json",
+          "data/processed/unit4/provider_features/pilot_historical_train_only.parquet",
+          "data/storage/unit4/academic/pilot/storage_summary.json",
+          "data/storage/unit4/academic/pilot/claim_lines.memmap",
+          "data/storage/unit4/academic/pilot/payer_audit.h5"
+        ],
+        "missing_or_invalid": [],
+        "profile": "pilot",
+        "unit": 4,
+        "verified": true
+      }
+    },
+    {
+      "elapsed_seconds": 0.0019276660023024306,
+      "execution_mode": "verified_artifact_reuse",
+      "name": "Unit 5 verified artifacts reused",
+      "status": "reused",
+      "unit": 5,
+      "validation": {
+        "checked_artifacts": [
+          "reports/phase7/spark_summary_pilot.json",
+          "reports/phase7/spark_parity_pilot.json",
+          "reports/phase7/neural_execution_pilot.json",
+          "reports/phase7/model_artifact_manifest.json",
+          "reports/phase7/wheel_verification.json",
+          "dist/payer_audit-0.5.0-py3-none-any.whl"
+        ],
+        "missing_or_invalid": [],
+        "profile": "pilot",
+        "unit": 5,
+        "verified": true
+      }
+    }
+  ],
+  "unit_request": "all"
+}

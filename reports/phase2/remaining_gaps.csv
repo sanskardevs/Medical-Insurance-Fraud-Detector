@@ -1,0 +1,11 @@
+unit,requirement,status,next_step
+Unit I,Official NCCI PTP edit files,D04 license-gated; not downloaded,Fictional DEMO pairs are unofficial; obtain appropriate CPT/NCCI license or instructor-approved alternative before using official rules.
+Unit I,Versioned ICD-9-CM reference for D01 historical values,Not acquired,Acquire a version-correct reference if D01 codes will be mapped; do not reinterpret as FY2023 ICD-10.
+Unit I/III,CMS provider-service charge benchmark (D02),HTTP 403; no local data/dictionary,Use retained manual import instructions; submitted-charge benchmarking remains incomplete.
+Unit II/IV,CMS synthetic claim-line records (D03),HTTP 403; no local archive,Use retained manual import instructions; CMS-backed line fields remain unverified.
+Unit II,"Observed claim-line submitted charges, provider specialty, code and pre-service patient complexity in one independent table",No acquired observed source provides all fields,Track C supplies controlled synthetic fields; D08 stays retrospective due absent as-of dates.
+Unit II,Independently adjudicated upcoding evidence,No acquired source,Track C creates hidden performed-versus-billed truth for simulation; real claims still need independently verified coding evidence.
+Unit IV/V,Independently observed service occurrence and provider-ring ground truth,No acquired source,Track C creates independent latent service truth and explicit simulated ring labels; all are synthetic audit targets.
+Unit IV,40 million claim-line workload,Not generated in Phase 2,Full-scale profile is configuration-only; execute only for Unit IV after explicit benchmark approval.
+Unit V,Approved deep-learning/runtime installation,Deferred,TensorFlow/PyTorch/PySpark are intentionally not installed or run during Phase 2.
+Project,Original professor Assignment 36 file,Unavailable,Blueprint is provisional. Supply/consult the original assignment before final implementation if requirements differ.

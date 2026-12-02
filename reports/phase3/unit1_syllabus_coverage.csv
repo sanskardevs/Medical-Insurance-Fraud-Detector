@@ -1,0 +1,25 @@
+requirement,status,evidence,limitation
+Provider ClaimHeader ProcedureLine dataclasses and composition,implemented,src/payer_audit/schemas.py and tests/test_domain_models.py,No inheritance between unrelated domain records
+Identifiers dates amounts units and parent-claim validation,implemented,Domain-model tests and representative object validation during each audit,Source-missing optional fields remain unknown
+Abstract ClaimSource lifecycle and polymorphic adapters,implemented,src/payer_audit/ingest.py and tests/test_source_adapters.py,Adapters use Phase 2 normalized local tables
+Factory Pattern and unsupported-source exception,implemented,ClaimSourceFactory and UnsupportedSourceError tests,CMS D02 and D03 adapters are intentionally absent because no local data was acquired
+Source-specific normalization and provider-level label safety,implemented,D01 labels are not loaded; D01 provider label scope is documented,PotentialFraud is not claim truth
+Pandas typed CSV/Parquet reads,implemented,claims_processing.read_csv_typed and adapter Parquet loading,Raw files are not modified
+Pandas filter merge join melt pivot groupby agg assign pipe and missing-value handling,implemented,claims_processing module and tests/test_claims_processing.py,Operations remain source-local and preserve unknowns
+Validated joins for claims providers beneficiaries and genuine lines,implemented,join_validation_report.json and source-adapter outputs,D01 has no independently billed procedure lines; D07 has no beneficiary table
+Compatible procedure catalog and versioned ICD references,implemented,Track C DEMO catalog validation; incompatible ICD references return NOT_EVALUABLE,D01 ICD-9-CM release and D08 ICD-10-CM release are unknown
+Official NCCI PTP edits,blocked,Official reference reports UNAVAILABLE; D04 remains license-gated,Instructor approval or suitable rights required
+Fictional procedure-pair date and modifier rule engine,demonstrated with synthetic fixtures,rules.py and tests/test_rule_engine.py,Unofficial demo rules are not CMS NCCI and do not establish fraud
+NCCIProcedureEditError strict demonstration and batch continuation,demonstrated with synthetic fixtures,exception_demo.json and audit engine test,Batch findings remain REVIEW; strict exception is separately captured
+Schema date provider patient amount and currency checks,implemented,Standardized audit findings for source-local rows,Unavailable fields are NOT_EVALUABLE
+Duplicate billing fingerprint signal,implemented,Retrospective or cutoff-scoped observable fingerprints,Repeated services may be legitimate and require human review
+Track C service documentation signals,implemented,Observable service_documentation_demo only; hidden truth exclusion test,Missing documentation is not proof of phantom billing
+Claim-line integer-cent reconciliation,implemented,CLAIM_LINE_CENTS_RECONCILIATION findings for Track C,Other sources without cents fields are NOT_EVALUABLE
+Basic source-specific peer lookup,implemented,Retrospective Track C specialty/code/setting lookup,No peer z-score or anomaly model in Unit I
+Source-specific provider descriptive summaries,implemented,provider_summary.csv and procedure_frequency.csv for each audited source,All-period summaries are not future-model features
+CSV JSON JSONL and Parquet file handling,implemented,run_unit1_audit.py writes context-managed outputs under data/processed/audit_track,One folder per source cohort/profile
+Unit I audit runs for pilot main D01 D07 and D08,implemented,Audit outputs and execution metadata under data/processed/audit_track,External-validation profile is not used for rule tuning
+Future wheel packaging compatibility,implemented,pyproject.toml 0.3.0 uses the setuptools src layout; package imports verified,Wheel build is a later Unit V activity
+Original Assignment 36 document,pending,Not present in references; blueprint remains provisional,Confirm final rubric with instructor
+40 million claim-line benchmark,blocked,Out of scope for Unit I,Deferred to the appropriate later phase and approval
+Unit II through Unit V models and algorithms,pending,Explicitly excluded from Phase 3,No Patsy Statsmodels sklearn Numba Spark neural models API or frontend implementation

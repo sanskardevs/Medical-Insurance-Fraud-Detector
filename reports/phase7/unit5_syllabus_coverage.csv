@@ -1,0 +1,19 @@
+unit,requirement,status,evidence,notes
+V,SparkSession in bounded local mode,complete,reports/phase7/spark_summary.json,Spark local[2]; not a cluster run.
+V,Defined Parquet schema and chronological split join,complete,src/payer_audit/spark_job.py,Join keys are claim_id and line_id.
+V,RDD map/filter/reduceByKey/count and bounded collect,complete,reports/phase7/spark_summary.json,Only provider aggregates are collected.
+V,"DataFrame aggregation, joins and Spark SQL",complete,reports/phase7/spark_summary.json,
+V,Training-only equal-provider peer means and population variance,complete,reports/phase7/spark_summary.json,Five other-provider minimum; leave-one-provider-out; cents retained as integers.
+V,Partitioned Parquet and Catalyst formatted/extended plans,complete,reports/phase7/spark_execution_plan.txt,Output is partitioned by service_year and setting; original source paths are not physically partitioned.
+V,Spark/Pandas numerical parity,complete,reports/phase7/spark_parity.json,Integer fields exact; floating tolerance rtol=1e-10 and atol=1e-10.
+V,"Keras autoencoder, saved .keras model and reload parity",complete,models/unit5/D01_autoencoder/model_metadata.json,Negative training labels are a proxy-normal class; score is uncalibrated reconstruction error.
+V,PyTorch D01 provider classifier and frozen Phase 4 baseline comparison,complete,reports/phase7/neural_model_metrics.csv,Provider-level PotentialFraud; Phase 4 models were not refit.
+V,"Train-only imputation, scaling, class weights and validation thresholds",complete,models/unit5/,Preprocessing and positive-class weights use training rows only; thresholds use validation labels only.
+V,Separate synthetic ring membership classification,complete,reports/phase7/neural_model_metrics.csv,Synthetic target; not a real-world fraud label.
+V,Ring group split integrity and no identifier/label predictors,complete,reports/phase7/neural_execution_main.json,"All rings remain within one partition; IDs, ring and component identifiers are excluded."
+V,Amount/utilization versus peer/graph feature comparison,complete,reports/phase7/neural_model_metrics.csv,Same provider-group split and validation threshold rule.
+V,Historical graph evaluation limitation,complete,reports/phase7/neural_execution_main.json,"Explicit transductive evaluation; shared graph includes held-out providers' pre-cutoff edges, no future edges or held-out labels."
+V,"Payer-audit wheel build, outside-repository install/import and worker import",complete,reports/phase7/wheel_verification.json,
+V,Full regression test suite,complete,reports/phase7/test_results.txt,Ran 133 tests in 25.549s; OK
+V,40-million-line benchmark remains gated,preserved,configs/unit4.yaml,Not executed; instructor acceptance has not been recorded.
+V,FastAPI and React/Tailwind remain deferred,out_of_scope,Phase 7 scope,No server started and no external publication performed.

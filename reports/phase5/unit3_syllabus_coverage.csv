@@ -1,0 +1,14 @@
+unit,requirement,status,evidence
+III,"Provider-by-procedure charge-per-service matrices, one specialty/year/setting stratum at a time",Implemented and executed,data/processed/unit3/*/matrices; matrix_summary.json
+III,"Integer-cent segmented totals, counts, units and charge-per-service using stable sort plus np.add.reduceat",Implemented and executed,aggregation_parity.json
+III,Reduceat versus Pandas GroupBy parity and empty/missing/overflow guards,Implemented and tested,aggregation_parity.json; tests/test_unit3_vectorized.py
+III,"Equal-provider peer mean, population variance/standard deviation, count and leave-one-provider-out references",Implemented and executed,data/processed/unit3/*/peer_statistics; peer_coverage.csv
+III,NumPy broadcasting z-scores and positive/absolute deviations with support masks,Implemented and executed,numerical_parity.json
+III,"Numba @guvectorize divergence kernel with NumPy parity, shape and NaN checks",Implemented and executed,numerical_parity.json; benchmark_results.csv
+III,Retrospective descriptive and chronological train-only references,Implemented and executed,historical cutoff metadata; peer_signal_metrics.csv
+III,"C/F order, array metadata and equivalent row/column operations",Implemented and executed,memory_layout.csv; figures
+III,Safe past-only sliding_window_view over provider monthly claim counts,Implemented and executed,rolling_window_summary.json; figures
+III,Python/Pandas/NumPy/Numba bounded equivalent-workload benchmarks,Implemented and executed,benchmark_results.csv
+III,Claim-line upcoding signal evaluation and paired comparison with frozen Unit II residual,Implemented and executed on supported synthetic test lines,peer_signal_metrics.csv
+III,"Matplotlib/Seaborn peer matrix, z-score, distribution, layout, timing and rolling figures",Implemented and executed,reports/phase5/figures
+III,"40-million-line, Memmap/HDF5, graph traversal, Spark, wheel, neural classifiers, API and frontend",Pending later units by phase scope,Units IV-V remain pending

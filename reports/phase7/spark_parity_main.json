@@ -1,0 +1,33 @@
+{
+  "floating_fields_close": {
+    "charge_per_service": true,
+    "peer_mean": true,
+    "peer_std": true,
+    "peer_variance": true,
+    "peer_z_score": true
+  },
+  "floating_fields_max_abs_diff": {
+    "charge_per_service": 0.0,
+    "peer_mean": 2.2737367544323206e-13,
+    "peer_std": 9.982265014585323e-12,
+    "peer_variance": 8.731149137020111e-11,
+    "peer_z_score": 9.237055564881302e-14
+  },
+  "floating_tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-10
+  },
+  "group_keys_exact": true,
+  "integer_fields_exact": {
+    "all_peer_count": true,
+    "claim_count": true,
+    "line_count": true,
+    "peer_count": true,
+    "service_units": true,
+    "total_billed_cents": true
+  },
+  "passed": true,
+  "provider_procedure_group_count_pandas": 58590,
+  "provider_procedure_group_count_spark": 58590,
+  "source_training_line_count": 86667
+}

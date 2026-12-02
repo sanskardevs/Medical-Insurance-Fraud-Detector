@@ -1,0 +1,5 @@
+provider_id,cpt_code,mean_billed_amt
+FIX-P1,DEMO-001,100.0
+FIX-P1,DEMO-004,140.0
+FIX-P2,DEMO-003,80.0
+FIX-P3,DEMO-021,2500.0

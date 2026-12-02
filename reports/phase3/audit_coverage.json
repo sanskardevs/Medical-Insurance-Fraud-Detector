@@ -1,0 +1,262 @@
+{
+  "D01:train": {
+    "audit_coverage": {
+      "claim_denominator": 558211,
+      "claim_row_coverage": 0.0,
+      "line_denominator": 0,
+      "rule_checks": [
+        "ADAPTER_VALIDATION",
+        "CLAIM_DATE_CHRONOLOGY",
+        "CLAIM_LINE_CENTS_RECONCILIATION",
+        "CLAIM_SCHEMA",
+        "CLAIM_SUBMITTED_CHARGE",
+        "DOMAIN_OBJECT_VALIDATION",
+        "DUPLICATE_BILLING_FINGERPRINT",
+        "LINE_AMOUNT_CURRENCY",
+        "LINE_SUBMITTED_CHARGE",
+        "NCCI_PROCEDURE_PAIR",
+        "PATIENT_FOREIGN_KEY",
+        "PEER_REFERENCE_LOOKUP",
+        "PROCEDURE_REFERENCE",
+        "PROVIDER_FOREIGN_KEY",
+        "REIMBURSEMENT_AMOUNT",
+        "SERVICE_DOCUMENTATION",
+        "SOURCE_LOCAL_JOINS",
+        "SUBMISSION_CHRONOLOGY"
+      ],
+      "supported_check_findings": 18
+    },
+    "claim_lines_processed": 0,
+    "claims_processed": 558211,
+    "cohort_or_profile": "train",
+    "execution_errors": [],
+    "finding_level_counts": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 9,
+      "PASS": 9,
+      "REVIEW": 0
+    },
+    "hidden_service_truth_loaded": false,
+    "labels_loaded": false,
+    "official_ncci_status": "UNAVAILABLE; no official NCCI edits evaluated",
+    "runtime_seconds": 2.787204540996754,
+    "source": "D01",
+    "unique_claim_denominator": 558211,
+    "unique_claims_with_any_finding": 0,
+    "unique_claims_with_findings_by_status": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 0,
+      "PASS": 0,
+      "REVIEW": 0
+    },
+    "unique_providers": 5410
+  },
+  "D07:default": {
+    "audit_coverage": {
+      "claim_denominator": 65190,
+      "claim_row_coverage": 0.0,
+      "line_denominator": 65190,
+      "rule_checks": [
+        "ADAPTER_VALIDATION",
+        "CLAIM_DATE_CHRONOLOGY",
+        "CLAIM_LINE_CENTS_RECONCILIATION",
+        "CLAIM_SCHEMA",
+        "CLAIM_SUBMITTED_CHARGE",
+        "DOMAIN_OBJECT_VALIDATION",
+        "DUPLICATE_BILLING_FINGERPRINT",
+        "LINE_SUBMITTED_CHARGE",
+        "NCCI_PROCEDURE_PAIR",
+        "PATIENT_FOREIGN_KEY",
+        "PEER_REFERENCE_LOOKUP",
+        "PROCEDURE_REFERENCE",
+        "PROVIDER_FOREIGN_KEY",
+        "REIMBURSEMENT_AMOUNT",
+        "SERVICE_DATE",
+        "SERVICE_DOCUMENTATION",
+        "SOURCE_LOCAL_JOINS",
+        "SUBMISSION_CHRONOLOGY"
+      ],
+      "supported_check_findings": 18
+    },
+    "claim_lines_processed": 65190,
+    "claims_processed": 65190,
+    "cohort_or_profile": null,
+    "execution_errors": [],
+    "finding_level_counts": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 7,
+      "PASS": 11,
+      "REVIEW": 0
+    },
+    "hidden_service_truth_loaded": false,
+    "labels_loaded": false,
+    "official_ncci_status": "UNAVAILABLE; no official NCCI edits evaluated",
+    "runtime_seconds": 2.6413210409955354,
+    "source": "D07",
+    "unique_claim_denominator": 65190,
+    "unique_claims_with_any_finding": 0,
+    "unique_claims_with_findings_by_status": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 0,
+      "PASS": 0,
+      "REVIEW": 0
+    },
+    "unique_providers": 1500
+  },
+  "D08:default": {
+    "audit_coverage": {
+      "claim_denominator": 12845,
+      "claim_row_coverage": 0.0,
+      "line_denominator": 12845,
+      "rule_checks": [
+        "ADAPTER_VALIDATION",
+        "CLAIM_DATE_CHRONOLOGY",
+        "CLAIM_LINE_CENTS_RECONCILIATION",
+        "CLAIM_SCHEMA",
+        "CLAIM_SUBMITTED_CHARGE",
+        "DOMAIN_OBJECT_VALIDATION",
+        "DUPLICATE_BILLING_FINGERPRINT",
+        "LINE_SUBMITTED_CHARGE",
+        "NCCI_PROCEDURE_PAIR",
+        "PATIENT_FOREIGN_KEY",
+        "PEER_REFERENCE_LOOKUP",
+        "PROCEDURE_REFERENCE",
+        "PROVIDER_FOREIGN_KEY",
+        "REIMBURSEMENT_AMOUNT",
+        "SERVICE_DATE",
+        "SERVICE_DOCUMENTATION",
+        "SOURCE_LOCAL_JOINS",
+        "SUBMISSION_CHRONOLOGY"
+      ],
+      "supported_check_findings": 18
+    },
+    "claim_lines_processed": 12845,
+    "claims_processed": 12845,
+    "cohort_or_profile": null,
+    "execution_errors": [],
+    "finding_level_counts": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 6,
+      "PASS": 12,
+      "REVIEW": 0
+    },
+    "hidden_service_truth_loaded": false,
+    "labels_loaded": false,
+    "official_ncci_status": "UNAVAILABLE; no official NCCI edits evaluated",
+    "runtime_seconds": 0.7425151659990661,
+    "source": "D08",
+    "unique_claim_denominator": 12845,
+    "unique_claims_with_any_finding": 0,
+    "unique_claims_with_findings_by_status": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 0,
+      "PASS": 0,
+      "REVIEW": 0
+    },
+    "unique_providers": 150
+  },
+  "SYNTH:main": {
+    "audit_coverage": {
+      "claim_denominator": 100000,
+      "claim_row_coverage": 0.1653,
+      "line_denominator": 122007,
+      "rule_checks": [
+        "ADAPTER_VALIDATION",
+        "CLAIM_DATE_CHRONOLOGY",
+        "CLAIM_LINE_CENTS_RECONCILIATION",
+        "CLAIM_SCHEMA",
+        "CLAIM_SUBMITTED_CHARGE",
+        "DOMAIN_OBJECT_VALIDATION",
+        "DUPLICATE_BILLING_FINGERPRINT",
+        "LINE_SUBMITTED_CHARGE",
+        "NCCI_PROCEDURE_PAIR",
+        "PATIENT_FOREIGN_KEY",
+        "PEER_REFERENCE_LOOKUP",
+        "PROCEDURE_REFERENCE",
+        "PROVIDER_FOREIGN_KEY",
+        "REIMBURSEMENT_AMOUNT",
+        "SERVICE_DATE",
+        "SERVICE_DOCUMENTATION",
+        "SOURCE_LOCAL_JOINS",
+        "SUBMISSION_CHRONOLOGY"
+      ],
+      "supported_check_findings": 16288
+    },
+    "claim_lines_processed": 122007,
+    "claims_processed": 100000,
+    "cohort_or_profile": "main",
+    "execution_errors": [],
+    "finding_level_counts": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 1,
+      "PASS": 14,
+      "REVIEW": 16273
+    },
+    "hidden_service_truth_loaded": false,
+    "labels_loaded": false,
+    "official_ncci_status": "UNAVAILABLE; no official NCCI edits evaluated",
+    "runtime_seconds": 36.26847999999882,
+    "source": "SYNTH",
+    "unique_claim_denominator": 100000,
+    "unique_claims_with_any_finding": 16530,
+    "unique_claims_with_findings_by_status": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 0,
+      "PASS": 0,
+      "REVIEW": 16530
+    },
+    "unique_providers": 500
+  },
+  "SYNTH:pilot": {
+    "audit_coverage": {
+      "claim_denominator": 10000,
+      "claim_row_coverage": 0.1611,
+      "line_denominator": 12175,
+      "rule_checks": [
+        "ADAPTER_VALIDATION",
+        "CLAIM_DATE_CHRONOLOGY",
+        "CLAIM_LINE_CENTS_RECONCILIATION",
+        "CLAIM_SCHEMA",
+        "CLAIM_SUBMITTED_CHARGE",
+        "DOMAIN_OBJECT_VALIDATION",
+        "DUPLICATE_BILLING_FINGERPRINT",
+        "LINE_SUBMITTED_CHARGE",
+        "NCCI_PROCEDURE_PAIR",
+        "PATIENT_FOREIGN_KEY",
+        "PEER_REFERENCE_LOOKUP",
+        "PROCEDURE_REFERENCE",
+        "PROVIDER_FOREIGN_KEY",
+        "REIMBURSEMENT_AMOUNT",
+        "SERVICE_DATE",
+        "SERVICE_DOCUMENTATION",
+        "SOURCE_LOCAL_JOINS",
+        "SUBMISSION_CHRONOLOGY"
+      ],
+      "supported_check_findings": 1597
+    },
+    "claim_lines_processed": 12175,
+    "claims_processed": 10000,
+    "cohort_or_profile": "pilot",
+    "execution_errors": [],
+    "finding_level_counts": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 1,
+      "PASS": 14,
+      "REVIEW": 1582
+    },
+    "hidden_service_truth_loaded": false,
+    "labels_loaded": false,
+    "official_ncci_status": "UNAVAILABLE; no official NCCI edits evaluated",
+    "runtime_seconds": 3.92177937499946,
+    "source": "SYNTH",
+    "unique_claim_denominator": 10000,
+    "unique_claims_with_any_finding": 1611,
+    "unique_claims_with_findings_by_status": {
+      "INVALID": 0,
+      "NOT_EVALUABLE": 0,
+      "PASS": 0,
+      "REVIEW": 1611
+    },
+    "unique_providers": 500
+  }
+}

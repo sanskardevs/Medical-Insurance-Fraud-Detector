@@ -1,0 +1,68 @@
+# Python environments, caches and build products
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+.kaggle/
+**/kaggle.json
+**/credentials.json
+*.token
+
+# Preserve local datasets and derived data. Only the source registry, manifest,
+# and small generated numerical fixtures below are eligible for publication.
+data/raw/**
+data/interim/**
+data/processed/**
+data/labels/**
+data/splits/**
+data/storage/**
+data/synthetic/**
+data/metadata/**
+!data/metadata/dataset_registry.csv
+!data/metadata/file_manifest.json
+!data/processed/
+!data/processed/graph_track/
+!data/processed/graph_track/fixtures/
+!data/processed/graph_track/fixtures/*.csv
+!data/synthetic/
+!data/synthetic/numerical_fixtures/
+!data/synthetic/numerical_fixtures/*.csv
+!data/synthetic/numerical_fixtures/*.npy
+
+# Local model checkpoints and fitted estimators are not source artifacts.
+models/**
+
+# Large or redundant generated artifacts; keep them locally.
+*.parquet
+*.memmap
+*.h5
+*.hdf5
+*.joblib
+*.keras
+*.pt
+*.ckpt
+*.zip
+reports/unit4_40m_benchmark_blocked/
+reports/pipeline_runs/
+
+# Temporary files, logs, and operating-system/editor metadata
+*.tmp
+*.log
+*.swp
+.DS_Store
+.idea/
+.vscode/

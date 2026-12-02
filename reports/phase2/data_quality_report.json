@@ -1,0 +1,367 @@
+{
+  "raw_checksum_verification": {
+    "raw_files_checked": 63,
+    "archive_members_checked": 54,
+    "raw_files_match": true,
+    "archive_members_match": true,
+    "failed_raw_files": [],
+    "failed_archive_members": []
+  },
+  "normalized_sources": {
+    "D01": {
+      "train_claims": 558211,
+      "test_claims": 135392,
+      "train_providers": 5410,
+      "test_providers": 1353,
+      "labeled_providers": 5410,
+      "positive_provider_labels": 506,
+      "negative_provider_labels": 4904,
+      "train_beneficiaries": 138556,
+      "test_beneficiaries": 63968,
+      "provider_overlap": 0,
+      "beneficiary_overlap": 54452,
+      "claim_ids_unique_across_cohorts": true,
+      "claim_ids_unique_within_cohorts": true,
+      "provider_primary_keys_unique": true,
+      "beneficiary_primary_keys_unique": true,
+      "claim_providers_have_source_rows": true,
+      "claim_beneficiaries_have_cohort_rows": true,
+      "source_local_many_to_one_joins_keep_row_counts": true,
+      "claim_dates_parse_and_are_chronological": true,
+      "d01_has_no_claim_label_table": true,
+      "claim_billed_amt_is_null": true
+    },
+    "D05": {
+      "normalized_files": 6,
+      "rows_by_table": {
+        "D05/FY2023_ICD10_CM.icd10cm_codes_2023": 73674,
+        "D05/FY2023_ICD10_CM.icd10cm_codes_addenda_2023": 51,
+        "D05/FY2023_ICD10_CM.icd10cm_order_2023": 96795,
+        "D05/FY2023_ICD10_CM.icd10cm_order_addenda_2023": 66,
+        "D05/FY2023_ICD10_PCS.codes_addenda_2023": 34,
+        "D05/FY2023_ICD10_PCS.icd10pcs_codes_2023": 78530
+      },
+      "code_columns_preserved_as_strings": true,
+      "versions": [
+        "FY2023"
+      ]
+    },
+    "D07": {
+      "claims": 65190,
+      "positive_labels": 1513,
+      "claim_id_unique": true,
+      "provider_primary_key_unique": true,
+      "provider_fk_valid": true,
+      "validated_provider_join_keeps_rows": true,
+      "label_granularity": "claim"
+    },
+    "D08": {
+      "medical_lines": 12845,
+      "positive_statistical_labels": 647,
+      "claim_id_unique": true,
+      "member_primary_key_unique": true,
+      "provider_primary_key_unique": true,
+      "member_fk_valid": true,
+      "billing_provider_fk_valid": true,
+      "rendering_provider_fk_valid": true,
+      "validated_member_and_provider_joins_keep_rows": true,
+      "service_dates_chronological": true,
+      "billed_allowed_paid_amounts_usd": true,
+      "diagnosis_codes_are_strings": true,
+      "complexity_asof_is_unknown": true,
+      "label_granularity": "synthetic claim/line; statistical, not adjudicated"
+    }
+  },
+  "synthetic_profiles": {
+    "pilot": {
+      "dataset": "pilot",
+      "counts": {
+        "claims": 10000,
+        "claim_lines": 12175,
+        "providers": 500,
+        "patients": 10000,
+        "procedure_codes": 60,
+        "service_observations": 10855,
+        "service_truth_rows": 12175,
+        "ring_members": 100
+      },
+      "missing_values": {
+        "claims": {
+          "reimbursed_amt": 10000
+        },
+        "claim_lines": {},
+        "model_features": {},
+        "claim_labels": {}
+      },
+      "checks": {
+        "claim_primary_key_unique": true,
+        "line_primary_key_unique": true,
+        "provider_foreign_keys_valid": true,
+        "patient_foreign_keys_valid": true,
+        "claim_provider_and_patient_valid": true,
+        "feature_contract_has_no_truth": true,
+        "claim_currency_all_usd": true,
+        "line_currency_all_usd": true,
+        "all_codes_are_in_catalog": true,
+        "all_codes_marked_fictional": true,
+        "claim_dates_chronological": true,
+        "submission_not_before_service": true,
+        "line_complexity_asof_before_service": true,
+        "patient_enrollment_valid": true,
+        "claim_line_cents_reconcile": true,
+        "amounts_use_integer_cents": true,
+        "claim_label_primary_key_unique": true,
+        "line_label_primary_key_unique": true,
+        "fraud_flags_match_primary_types": true,
+        "scenario_counts_match_recorded_distribution": true,
+        "no_potentialfraud_provider_label_created": true,
+        "phantom_truth_matches_nonoccurrence": true,
+        "upcoding_is_performed_vs_billed_code_mismatch": true,
+        "ring_provider_foreign_keys_valid": true,
+        "ring_time_windows_valid": true,
+        "duplicate_truth_matches_observable_fingerprint": true,
+        "duplicate_group_manifest_has_no_cross_split": true,
+        "providers_are_exclusive_in_provider_holdout": true,
+        "ring_groups_are_exclusive_in_provider_holdout": true,
+        "active_ring_groups_are_exclusive_in_chronological_split": true,
+        "legitimate_and_fraud_observable_signals_overlap": true,
+        "no_single_feature_deterministically_encodes_fraud": true,
+        "provider_patient_ids_excluded_from_formula_features": true
+      },
+      "intentional_anomalies": [
+        "Upcoding performed-code mismatch is ground truth in a separate label table.",
+        "Phantom billed lines have no latent occurrence; some get false-positive documents.",
+        "Legitimate services can have missing or delayed documentation.",
+        "Duplicate claims clone observable service fingerprints and share a latent event.",
+        "Legitimate high charges overlap the upper charge tail.",
+        "Ring membership and claim flags are separate truth tables; ring relationships overlap some primary scenarios."
+      ],
+      "deterministic_proxy_fields": [],
+      "scenario_counts": {
+        "all_claims": {
+          "legitimate": 9500,
+          "upcoding": 200,
+          "phantom_billing": 175,
+          "duplicate_billing": 75,
+          "billing_ring_related": 50
+        },
+        "fraudulent_primary_scenarios": {
+          "upcoding": 200,
+          "phantom_billing": 175,
+          "duplicate_billing": 75,
+          "billing_ring_related": 50
+        },
+        "overlapping_is_ring_related_flags": 60
+      },
+      "observable_overlap_fixtures": {
+        "legitimate_missing_docs": 1124,
+        "phantom_missing_docs": 166,
+        "phantom_documented_rows": 47,
+        "legitimate_documented_rows": 10443,
+        "legitimate_high_charges": 115
+      },
+      "failed_checks": [],
+      "validation_passed": true
+    },
+    "main": {
+      "dataset": "main",
+      "counts": {
+        "claims": 100000,
+        "claim_lines": 122007,
+        "providers": 500,
+        "patients": 10000,
+        "procedure_codes": 60,
+        "service_observations": 108290,
+        "service_truth_rows": 122007,
+        "ring_members": 100
+      },
+      "missing_values": {
+        "claims": {
+          "reimbursed_amt": 100000
+        },
+        "claim_lines": {},
+        "model_features": {},
+        "claim_labels": {}
+      },
+      "checks": {
+        "claim_primary_key_unique": true,
+        "line_primary_key_unique": true,
+        "provider_foreign_keys_valid": true,
+        "patient_foreign_keys_valid": true,
+        "claim_provider_and_patient_valid": true,
+        "feature_contract_has_no_truth": true,
+        "claim_currency_all_usd": true,
+        "line_currency_all_usd": true,
+        "all_codes_are_in_catalog": true,
+        "all_codes_marked_fictional": true,
+        "claim_dates_chronological": true,
+        "submission_not_before_service": true,
+        "line_complexity_asof_before_service": true,
+        "patient_enrollment_valid": true,
+        "claim_line_cents_reconcile": true,
+        "amounts_use_integer_cents": true,
+        "claim_label_primary_key_unique": true,
+        "line_label_primary_key_unique": true,
+        "fraud_flags_match_primary_types": true,
+        "scenario_counts_match_recorded_distribution": true,
+        "no_potentialfraud_provider_label_created": true,
+        "phantom_truth_matches_nonoccurrence": true,
+        "upcoding_is_performed_vs_billed_code_mismatch": true,
+        "ring_provider_foreign_keys_valid": true,
+        "ring_time_windows_valid": true,
+        "duplicate_truth_matches_observable_fingerprint": true,
+        "duplicate_group_manifest_has_no_cross_split": true,
+        "providers_are_exclusive_in_provider_holdout": true,
+        "ring_groups_are_exclusive_in_provider_holdout": true,
+        "active_ring_groups_are_exclusive_in_chronological_split": true,
+        "legitimate_and_fraud_observable_signals_overlap": true,
+        "no_single_feature_deterministically_encodes_fraud": true,
+        "provider_patient_ids_excluded_from_formula_features": true
+      },
+      "intentional_anomalies": [
+        "Upcoding performed-code mismatch is ground truth in a separate label table.",
+        "Phantom billed lines have no latent occurrence; some get false-positive documents.",
+        "Legitimate services can have missing or delayed documentation.",
+        "Duplicate claims clone observable service fingerprints and share a latent event.",
+        "Legitimate high charges overlap the upper charge tail.",
+        "Ring membership and claim flags are separate truth tables; ring relationships overlap some primary scenarios."
+      ],
+      "deterministic_proxy_fields": [],
+      "scenario_counts": {
+        "all_claims": {
+          "legitimate": 95000,
+          "upcoding": 2000,
+          "phantom_billing": 1750,
+          "duplicate_billing": 750,
+          "billing_ring_related": 500
+        },
+        "fraudulent_primary_scenarios": {
+          "upcoding": 2000,
+          "phantom_billing": 1750,
+          "duplicate_billing": 750,
+          "billing_ring_related": 500
+        },
+        "overlapping_is_ring_related_flags": 604
+      },
+      "observable_overlap_fixtures": {
+        "legitimate_missing_docs": 11631,
+        "phantom_missing_docs": 1680,
+        "phantom_documented_rows": 442,
+        "legitimate_documented_rows": 104290,
+        "legitimate_high_charges": 1128
+      },
+      "failed_checks": [],
+      "validation_passed": true
+    },
+    "external_validation": {
+      "dataset": "external_validation",
+      "counts": {
+        "claims": 20000,
+        "claim_lines": 24485,
+        "providers": 300,
+        "patients": 5000,
+        "procedure_codes": 60,
+        "service_observations": 21675,
+        "service_truth_rows": 24485,
+        "ring_members": 100
+      },
+      "missing_values": {
+        "claims": {
+          "reimbursed_amt": 20000
+        },
+        "claim_lines": {},
+        "model_features": {},
+        "claim_labels": {}
+      },
+      "checks": {
+        "claim_primary_key_unique": true,
+        "line_primary_key_unique": true,
+        "provider_foreign_keys_valid": true,
+        "patient_foreign_keys_valid": true,
+        "claim_provider_and_patient_valid": true,
+        "feature_contract_has_no_truth": true,
+        "claim_currency_all_usd": true,
+        "line_currency_all_usd": true,
+        "all_codes_are_in_catalog": true,
+        "all_codes_marked_fictional": true,
+        "claim_dates_chronological": true,
+        "submission_not_before_service": true,
+        "line_complexity_asof_before_service": true,
+        "patient_enrollment_valid": true,
+        "claim_line_cents_reconcile": true,
+        "amounts_use_integer_cents": true,
+        "claim_label_primary_key_unique": true,
+        "line_label_primary_key_unique": true,
+        "fraud_flags_match_primary_types": true,
+        "scenario_counts_match_recorded_distribution": true,
+        "no_potentialfraud_provider_label_created": true,
+        "phantom_truth_matches_nonoccurrence": true,
+        "upcoding_is_performed_vs_billed_code_mismatch": true,
+        "ring_provider_foreign_keys_valid": true,
+        "ring_time_windows_valid": true,
+        "duplicate_truth_matches_observable_fingerprint": true,
+        "duplicate_group_manifest_has_no_cross_split": true,
+        "providers_are_exclusive_in_provider_holdout": true,
+        "ring_groups_are_exclusive_in_provider_holdout": true,
+        "active_ring_groups_are_exclusive_in_chronological_split": true,
+        "legitimate_and_fraud_observable_signals_overlap": true,
+        "no_single_feature_deterministically_encodes_fraud": true,
+        "provider_patient_ids_excluded_from_formula_features": true
+      },
+      "intentional_anomalies": [
+        "Upcoding performed-code mismatch is ground truth in a separate label table.",
+        "Phantom billed lines have no latent occurrence; some get false-positive documents.",
+        "Legitimate services can have missing or delayed documentation.",
+        "Duplicate claims clone observable service fingerprints and share a latent event.",
+        "Legitimate high charges overlap the upper charge tail.",
+        "Ring membership and claim flags are separate truth tables; ring relationships overlap some primary scenarios."
+      ],
+      "deterministic_proxy_fields": [],
+      "scenario_counts": {
+        "all_claims": {
+          "legitimate": 18600,
+          "upcoding": 490,
+          "phantom_billing": 420,
+          "duplicate_billing": 280,
+          "billing_ring_related": 210
+        },
+        "fraudulent_primary_scenarios": {
+          "upcoding": 490,
+          "phantom_billing": 420,
+          "duplicate_billing": 280,
+          "billing_ring_related": 210
+        },
+        "overlapping_is_ring_related_flags": 259
+      },
+      "observable_overlap_fixtures": {
+        "legitimate_missing_docs": 2277,
+        "phantom_missing_docs": 409,
+        "phantom_documented_rows": 99,
+        "legitimate_documented_rows": 20494,
+        "legitimate_high_charges": 218
+      },
+      "failed_checks": [],
+      "validation_passed": true
+    }
+  },
+  "storage_and_fixture_checks": {
+    "memmap_dtype_40_bytes": true,
+    "memmap_round_trip": true,
+    "hdf5_round_trip": true,
+    "parquet_round_trip": true,
+    "d01_labeled_provider_splits_exist": true,
+    "d01_unlabeled_test_preserved": true,
+    "graph_fixture_exists": true,
+    "partitioned_parquet_row_count_matches": true
+  },
+  "profile_namespace_checks": {
+    "claims_disjoint_across_profiles": true,
+    "providers_disjoint_across_profiles": true,
+    "patients_disjoint_across_profiles": true
+  },
+  "environment": {
+    "python": "3.12.16"
+  },
+  "overall_validation_passed": true,
+  "failed_checks": []
+}

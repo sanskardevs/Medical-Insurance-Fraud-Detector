@@ -1,0 +1,67 @@
+project_id: 36
+unit: II
+profile_paths:
+  d01_labeled_claims: data/raw/D01_kaggle
+  d01_unlabeled_claims: data/raw/D01_kaggle
+  d01_provider_labels: data/labels/D01/provider_labels_train.parquet
+  d01_provider_splits: data/splits/D01_labeled_provider_splits.csv
+  trackc_profiles: data/synthetic
+  trackc_labels: data/labels
+  trackc_splits: data/splits
+random_seed: 42
+primary_split:
+  d01: supplied_provider_disjoint_manifest
+  trackc: chronological
+  robustness: provider_group_holdout
+charge_model:
+  formula: "billed_amt ~ C(specialty) * C(cpt_code) + patient_complexity"
+  observation_grain: claim_line
+  target_currency: USD
+  code_system: DEMO
+  complexity_feature_asof_required: true
+  covariance: HC3
+  thread_limit: 2
+  heldout_residual_scale: training_ols_residual_sqrt_mse
+  unknown_categories: unscorable
+  unseen_training_pairs: flagged_and_excluded_from_primary_metrics
+provider_models:
+  target: PotentialFraud
+  target_grain: provider
+  retrospective_only: true
+  features_fit_on: training_providers
+  logistic_regression:
+    class_weight: balanced
+    max_iter: 1000
+  hist_gradient_boosting:
+    class_weight_strategy: balanced_sample_weight
+  isolation_forest:
+    n_estimators: 200
+    contamination: auto
+  lof_novelty:
+    n_neighbors: 20
+    novelty: true
+  anomaly_ensemble:
+    normalization: validation_empirical_cdf
+    weights:
+      isolation_forest: 0.5
+      lof_novelty: 0.5
+thresholds:
+  selection: maximum_validation_f1
+  tie_break: highest_threshold
+  test_tuning: false
+  external_profile_tuning: false
+  top_k_review_fraction: 0.10
+synthetic_review_signals:
+  phantom_documentation_rule_weight: 0.5
+  phantom_charge_residual_percentile_weight: 0.5
+output_contract:
+  include_source: true
+  include_model_version: true
+  include_observation_grain: true
+  include_split_and_cutoff: true
+  keep_evaluation_labels_out_of_operational_predictions: true
+scope:
+  download_or_regenerate_data: false
+  run_40m_benchmark: false
+  train_spark_or_deep_learning: false
+  start_api_or_frontend: false

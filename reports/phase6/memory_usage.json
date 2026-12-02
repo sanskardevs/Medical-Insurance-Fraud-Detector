@@ -1,0 +1,43 @@
+{
+  "academic_profile_peak_rss_bytes": {
+    "external_validation": 320618496,
+    "main": 489242624,
+    "pilot": 285982720
+  },
+  "disk_before_and_after_per_benchmark": {
+    "10000": {
+      "after": {
+        "available_memory_estimate_bytes": 5258330112,
+        "disk_free_bytes": 153600000000,
+        "disk_total_bytes": 494332366848,
+        "disk_used_bytes": 340732366848,
+        "process_peak_rss_bytes": 241614848,
+        "process_peak_rss_semantics": "resource.getrusage(RUSAGE_SELF).ru_maxrss; converted to bytes on macOS"
+      },
+      "available_memory_estimate_bytes": 5251350528,
+      "disk_free_bytes": 153600000000,
+      "disk_total_bytes": 494332366848,
+      "disk_used_bytes": 340732366848,
+      "process_peak_rss_bytes": 241336320,
+      "process_peak_rss_semantics": "resource.getrusage(RUSAGE_SELF).ru_maxrss; converted to bytes on macOS"
+    },
+    "1000000": {
+      "after": {
+        "available_memory_estimate_bytes": 5239062528,
+        "disk_free_bytes": 153600000000,
+        "disk_total_bytes": 494332366848,
+        "disk_used_bytes": 340732366848,
+        "process_peak_rss_bytes": 315817984,
+        "process_peak_rss_semantics": "resource.getrusage(RUSAGE_SELF).ru_maxrss; converted to bytes on macOS"
+      },
+      "available_memory_estimate_bytes": 5277171712,
+      "disk_free_bytes": 153600000000,
+      "disk_total_bytes": 494332366848,
+      "disk_used_bytes": 340732366848,
+      "process_peak_rss_bytes": 241319936,
+      "process_peak_rss_semantics": "resource.getrusage(RUSAGE_SELF).ru_maxrss; converted to bytes on macOS"
+    }
+  },
+  "measurement": "resource.getrusage(RUSAGE_SELF).ru_maxrss; on macOS ru_maxrss is bytes and records process peak resident set size, not array allocation size",
+  "recorded_at_utc": "2026-12-02T16:47:05.966250+00:00"
+}

@@ -1,0 +1,221 @@
+{
+  "all_profiles_scalar_numpy_numba_parity": true,
+  "profiles": {
+    "main": {
+      "c_f_fixture_values_equal": true,
+      "dtype": "float64",
+      "fixture_aggregation": {
+        "aggregation_definition": "sum integer billed cents / sum valid positive units; expected fixture totals computed from its billed_amt and units fields",
+        "empty_expected_groups": [
+          1,
+          4
+        ],
+        "group_zero_point_charge_mean": 120.0,
+        "group_zero_sample_standard_deviation": 20.0,
+        "known_answer_provider_procedure_aggregates": 5,
+        "parity": true,
+        "present_group_ids": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "source_file": "data/synthetic/numerical_fixtures/grouped_charge_values.csv"
+      },
+      "fixture_path": "data/synthetic/numerical_fixtures/provider_procedure_matrix_c_order.npy",
+      "gufunc_signatures_compiled": 1,
+      "integer_cents_before_float_conversion": true,
+      "minimum_other_provider_support": 5,
+      "nan_preserved": true,
+      "numba_vs_numpy": "exact within rtol=1e-12, atol=1e-12, equal_nan=True",
+      "numpy_vs_scalar": "exact within rtol=1e-12, atol=1e-12, equal_nan=True",
+      "output_shape": [
+        3,
+        4
+      ],
+      "peer_weighting": "equal weight across provider-level charge-per-service cells",
+      "population_variance": true,
+      "profile": "main",
+      "shape": [
+        3,
+        4
+      ],
+      "shared_epsilon": 1e-09,
+      "supported_mask_applied_before_numba": true,
+      "ufunc_demonstrations": {
+        "add_accumulate_example_cumulative_monthly_claims": [
+          4656,
+          8972,
+          13017,
+          16945,
+          20959,
+          24873,
+          28845,
+          32943,
+          36925,
+          41096,
+          45452,
+          49931,
+          54511,
+          58848,
+          63004,
+          67036,
+          71048
+        ],
+        "add_reduce_total_billed_cents": 4211613038,
+        "add_reduceat_group_count": 75958,
+        "maximum_accumulate_example_monthly_claims": [
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656,
+          4656
+        ],
+        "multiply_outer_example_expected_charges": [
+          [
+            25.0,
+            60.0,
+            125.0
+          ],
+          [
+            50.0,
+            120.0,
+            250.0
+          ],
+          [
+            125.0,
+            300.0,
+            625.0
+          ]
+        ]
+      },
+      "zero_variance_columns_return_nan": true
+    },
+    "pilot": {
+      "c_f_fixture_values_equal": true,
+      "dtype": "float64",
+      "fixture_aggregation": {
+        "aggregation_definition": "sum integer billed cents / sum valid positive units; expected fixture totals computed from its billed_amt and units fields",
+        "empty_expected_groups": [
+          1,
+          4
+        ],
+        "group_zero_point_charge_mean": 120.0,
+        "group_zero_sample_standard_deviation": 20.0,
+        "known_answer_provider_procedure_aggregates": 5,
+        "parity": true,
+        "present_group_ids": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "source_file": "data/synthetic/numerical_fixtures/grouped_charge_values.csv"
+      },
+      "fixture_path": "data/synthetic/numerical_fixtures/provider_procedure_matrix_c_order.npy",
+      "gufunc_signatures_compiled": 1,
+      "integer_cents_before_float_conversion": true,
+      "minimum_other_provider_support": 5,
+      "nan_preserved": true,
+      "numba_vs_numpy": "exact within rtol=1e-12, atol=1e-12, equal_nan=True",
+      "numpy_vs_scalar": "exact within rtol=1e-12, atol=1e-12, equal_nan=True",
+      "output_shape": [
+        3,
+        4
+      ],
+      "peer_weighting": "equal weight across provider-level charge-per-service cells",
+      "population_variance": true,
+      "profile": "pilot",
+      "shape": [
+        3,
+        4
+      ],
+      "shared_epsilon": 1e-09,
+      "supported_mask_applied_before_numba": true,
+      "ufunc_demonstrations": {
+        "add_accumulate_example_cumulative_monthly_claims": [
+          473,
+          928,
+          1335,
+          1750,
+          2172,
+          2562,
+          2956,
+          3333,
+          3749,
+          4169,
+          4593,
+          5019,
+          5452,
+          5867,
+          6288,
+          6705,
+          7084
+        ],
+        "add_reduce_total_billed_cents": 419750954,
+        "add_reduceat_group_count": 11429,
+        "maximum_accumulate_example_monthly_claims": [
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473,
+          473
+        ],
+        "multiply_outer_example_expected_charges_usd": [
+          [
+            779.28,
+            1255.68,
+            1260.4499999999998
+          ],
+          [
+            779.28,
+            1255.68,
+            1260.4499999999998
+          ],
+          [
+            259.76,
+            418.56,
+            420.15
+          ]
+        ],
+        "multiply_outer_input_charge_per_service_usd": [
+          259.76,
+          418.56,
+          420.15
+        ],
+        "multiply_outer_input_service_units": [
+          3.0,
+          3.0,
+          1.0
+        ]
+      },
+      "zero_variance_columns_return_nan": true
+    }
+  }
+}

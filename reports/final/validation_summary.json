@@ -1,0 +1,26 @@
+{
+  "command": "./.venv-phase7/bin/python -m unittest discover -s tests -v",
+  "elapsed_seconds": 50.792,
+  "pip_check_phase2": "passed",
+  "pip_check_phase7": "passed",
+  "pipeline_smoke": {
+    "blocked_units": [],
+    "executed_units": [],
+    "failed_units": [],
+    "profile": "pilot",
+    "reused_units": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "status": "complete"
+  },
+  "python_compilation": "passed",
+  "python_compilation_command": "./.venv-phase7/bin/python -m compileall -q run_pipeline.py scripts src/payer_audit",
+  "python_compilation_environment": ".venv-phase7 (Python 3.12.16)",
+  "status": "passed",
+  "test_result_file": "reports/final/test_results.txt",
+  "tests_run": 134
+}

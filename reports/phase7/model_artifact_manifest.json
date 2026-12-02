@@ -1,0 +1,149 @@
+{
+  "artifact_count": 24,
+  "artifacts": [
+    {
+      "format": "json",
+      "path": "models/unit5/D01_autoencoder/model_metadata.json",
+      "sha256": "de2a35c590c58d1dcb4c8ec8b4f62694bc4aa230fc82eb3130af332096d4b9bb",
+      "size_bytes": 3174
+    },
+    {
+      "format": "joblib",
+      "path": "models/unit5/D01_autoencoder/preprocessing.joblib",
+      "sha256": "8a65873cf7636ce942f6c212479cf30c93555e6e4f05f6e98fbc5683cb9b1332",
+      "size_bytes": 3803
+    },
+    {
+      "format": "keras",
+      "path": "models/unit5/D01_autoencoder/provider_autoencoder.keras",
+      "sha256": "7c24e1a07e5e633c1350e47e33bab169e7dbdfdbf2db6f83555a17ba3071a898",
+      "size_bytes": 147911
+    },
+    {
+      "format": "csv",
+      "path": "models/unit5/D01_autoencoder/training_history.csv",
+      "sha256": "7a04591cb661236ddc4385b9b364cf17645914bc764a771834c8c60cd6a59de9",
+      "size_bytes": 1752
+    },
+    {
+      "format": "pt",
+      "path": "models/unit5/D01_pytorch_classifier/classifier_state_dict.pt",
+      "sha256": "9cf01d21d1eda66b907b6ff7cedd621d7541eb4f6e2f69dd11f13633c89d9093",
+      "size_bytes": 19709
+    },
+    {
+      "format": "json",
+      "path": "models/unit5/D01_pytorch_classifier/model_metadata.json",
+      "sha256": "7f9eeaa982ce370a14847c04e3be19a3a3e65020339b407a177c44ac391c9fd0",
+      "size_bytes": 3150
+    },
+    {
+      "format": "joblib",
+      "path": "models/unit5/D01_pytorch_classifier/preprocessing.joblib",
+      "sha256": "c9317d15699e0f24c36de0b959982b5f0405da64a8040603e606a0b67eab70f4",
+      "size_bytes": 3803
+    },
+    {
+      "format": "csv",
+      "path": "models/unit5/D01_pytorch_classifier/training_history.csv",
+      "sha256": "8f1d14d44b5810b5d2ce3437b97921c356cddf8e053c73b095c105348e06154a",
+      "size_bytes": 630
+    },
+    {
+      "format": "pt",
+      "path": "models/unit5/TrackC/main/trackc_amount_utilization/classifier_state_dict.pt",
+      "sha256": "aeb1acfa2e39fa4db98a66b2818c9a5e05bdf8d7af13f417f0f11575a88865a6",
+      "size_bytes": 14333
+    },
+    {
+      "format": "json",
+      "path": "models/unit5/TrackC/main/trackc_amount_utilization/model_metadata.json",
+      "sha256": "280ca9a6f300464767f668f8f6797c59edb5065ea77bb9c35f85af76f8dc525b",
+      "size_bytes": 3827
+    },
+    {
+      "format": "joblib",
+      "path": "models/unit5/TrackC/main/trackc_amount_utilization/preprocessing.joblib",
+      "sha256": "3a8181fee5a4c82c3dffb0b746db0d9d435120391029cc8f021d8013e8d9ee46",
+      "size_bytes": 1975
+    },
+    {
+      "format": "csv",
+      "path": "models/unit5/TrackC/main/trackc_amount_utilization/training_history.csv",
+      "sha256": "f972911874e75a62fc38acb67c39330eebca7bb359cf6bfc8b7f5abd68502dad",
+      "size_bytes": 553
+    },
+    {
+      "format": "pt",
+      "path": "models/unit5/TrackC/main/trackc_peer_graph_augmented/classifier_state_dict.pt",
+      "sha256": "b20f44a857242ab73c92d4ba6e7db370ee5d809495adfa29fc2eb6333b6d1c2f",
+      "size_bytes": 17405
+    },
+    {
+      "format": "json",
+      "path": "models/unit5/TrackC/main/trackc_peer_graph_augmented/model_metadata.json",
+      "sha256": "202e12bae3ba28b17017b3f970f109e304e38460c4cae9fd5dca84e300868932",
+      "size_bytes": 4148
+    },
+    {
+      "format": "joblib",
+      "path": "models/unit5/TrackC/main/trackc_peer_graph_augmented/preprocessing.joblib",
+      "sha256": "a0e994a2b3f2a1715e2160b5e500c70abca5f0903e395181c14eeac1ae42b996",
+      "size_bytes": 2904
+    },
+    {
+      "format": "csv",
+      "path": "models/unit5/TrackC/main/trackc_peer_graph_augmented/training_history.csv",
+      "sha256": "ad0104b1ca233a6f25d2d755f57e1de5eb07601b05e7fe1d400ff1fd106b5247",
+      "size_bytes": 566
+    },
+    {
+      "format": "pt",
+      "path": "models/unit5/TrackC/pilot/trackc_amount_utilization/classifier_state_dict.pt",
+      "sha256": "eba596b89c88d2170aaccd09c570fbd6e3531b3ae34ac3b09e9be626a0c2b952",
+      "size_bytes": 14333
+    },
+    {
+      "format": "json",
+      "path": "models/unit5/TrackC/pilot/trackc_amount_utilization/model_metadata.json",
+      "sha256": "d9f93ee4d646ecb7e34dc1bd6515cb76fb49dc0fa70cc47192fbfd53109d46ea",
+      "size_bytes": 3840
+    },
+    {
+      "format": "joblib",
+      "path": "models/unit5/TrackC/pilot/trackc_amount_utilization/preprocessing.joblib",
+      "sha256": "52ebd6c37a95a0f1f3bcb996886ce92bc7fc9c0f4079db965f1b4b9d069bfbd2",
+      "size_bytes": 1975
+    },
+    {
+      "format": "csv",
+      "path": "models/unit5/TrackC/pilot/trackc_amount_utilization/training_history.csv",
+      "sha256": "4b9174fffc8aa9b66c666513b4c237ed3cdcae26a947004d270ba362f9a6f1a5",
+      "size_bytes": 1009
+    },
+    {
+      "format": "pt",
+      "path": "models/unit5/TrackC/pilot/trackc_peer_graph_augmented/classifier_state_dict.pt",
+      "sha256": "62598a9d7c971fd6f79e21b0bbadf4646d0bf83b89d71ed5ef491ef374135858",
+      "size_bytes": 17405
+    },
+    {
+      "format": "json",
+      "path": "models/unit5/TrackC/pilot/trackc_peer_graph_augmented/model_metadata.json",
+      "sha256": "f83c0fe3f45cb0397d22c69cfe752703dea5b47713011cce7ff40f1ebdf8fed6",
+      "size_bytes": 4169
+    },
+    {
+      "format": "joblib",
+      "path": "models/unit5/TrackC/pilot/trackc_peer_graph_augmented/preprocessing.joblib",
+      "sha256": "f9597c6782206f32f573f9600c5e7ebaa1803e84b25a24329ce1dbfe960e3b37",
+      "size_bytes": 2904
+    },
+    {
+      "format": "csv",
+      "path": "models/unit5/TrackC/pilot/trackc_peer_graph_augmented/training_history.csv",
+      "sha256": "148bc2610304aa3ddc2a4b66ef44a7de8d0b5c6d44ea4363d5c98537673ca7e3",
+      "size_bytes": 1570
+    }
+  ]
+}

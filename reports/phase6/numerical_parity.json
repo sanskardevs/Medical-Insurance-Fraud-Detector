@@ -1,0 +1,294 @@
+{
+  "academic_profiles": {
+    "external_validation": {
+      "actual_memmap_bytes": 979400,
+      "claim_lines": 24485,
+      "expected_memmap_bytes": 979400,
+      "first_middle_last_samples_match": true,
+      "hdf5_bytes": 1994268,
+      "hdf5_round_trips": {
+        "graph_roundtrip_equal": true,
+        "header_roundtrip_equal": true,
+        "identifier_roundtrip_equal": true,
+        "line_roundtrip_equal": true,
+        "metadata_roundtrip_equal": true,
+        "provider_feature_roundtrip_equal": true
+      },
+      "memmap_size_matches": true
+    },
+    "main": {
+      "actual_memmap_bytes": 4880280,
+      "claim_lines": 122007,
+      "expected_memmap_bytes": 4880280,
+      "first_middle_last_samples_match": true,
+      "hdf5_bytes": 6793320,
+      "hdf5_round_trips": {
+        "graph_roundtrip_equal": true,
+        "header_roundtrip_equal": true,
+        "identifier_roundtrip_equal": true,
+        "line_roundtrip_equal": true,
+        "metadata_roundtrip_equal": true,
+        "provider_feature_roundtrip_equal": true
+      },
+      "memmap_size_matches": true
+    },
+    "pilot": {
+      "actual_memmap_bytes": 487000,
+      "claim_lines": 12175,
+      "expected_memmap_bytes": 487000,
+      "first_middle_last_samples_match": true,
+      "hdf5_bytes": 1221081,
+      "hdf5_round_trips": {
+        "graph_roundtrip_equal": true,
+        "header_roundtrip_equal": true,
+        "identifier_roundtrip_equal": true,
+        "line_roundtrip_equal": true,
+        "metadata_roundtrip_equal": true,
+        "provider_feature_roundtrip_equal": true
+      },
+      "memmap_size_matches": true
+    }
+  },
+  "benchmark_profiles": {
+    "10000": {
+      "actual_bytes": 400000,
+      "aggregate_record_count_matches": true,
+      "aggregate_totals": {
+        "maximum_billed_cents": 199975,
+        "minimum_billed_cents": 5002,
+        "record_count": 10000,
+        "total_billed_cents": 1023487020,
+        "total_service_units": 45000
+      },
+      "allocated_bytes": 401408,
+      "compression_ratio_raw_to_hdf5": 21.811440100332625,
+      "deterministic_samples_match": true,
+      "expected_bytes": 400000,
+      "hdf5_bytes": 18339,
+      "hdf5_charge_totals_match": true,
+      "hdf5_roundtrip_equal": true,
+      "record_count": 10000,
+      "record_count_matches": true
+    },
+    "1000000": {
+      "actual_bytes": 40000000,
+      "aggregate_record_count_matches": true,
+      "aggregate_totals": {
+        "maximum_billed_cents": 199999,
+        "minimum_billed_cents": 5000,
+        "record_count": 1000000,
+        "total_billed_cents": 102493342020,
+        "total_service_units": 4500000
+      },
+      "allocated_bytes": 40001536,
+      "compression_ratio_raw_to_hdf5": 58.785232561728165,
+      "deterministic_samples_match": true,
+      "expected_bytes": 40000000,
+      "hdf5_bytes": 680443,
+      "hdf5_charge_totals_match": true,
+      "hdf5_roundtrip_equal": true,
+      "record_count": 1000000,
+      "record_count_matches": true
+    }
+  },
+  "claim_line_dtype": {
+    "byteorder": "little-endian",
+    "descr": [
+      [
+        "claim",
+        "<i8"
+      ],
+      [
+        "provider",
+        "<i4"
+      ],
+      [
+        "patient",
+        "<i4"
+      ],
+      [
+        "code",
+        "<i4"
+      ],
+      [
+        "day",
+        "<i4"
+      ],
+      [
+        "billed_cents",
+        "<i8"
+      ],
+      [
+        "units",
+        "<i4"
+      ],
+      [
+        "flags",
+        "<u4"
+      ]
+    ],
+    "fields": {
+      "billed_cents": {
+        "dtype": "<i8",
+        "itemsize": 8,
+        "offset": 24
+      },
+      "claim": {
+        "dtype": "<i8",
+        "itemsize": 8,
+        "offset": 0
+      },
+      "code": {
+        "dtype": "<i4",
+        "itemsize": 4,
+        "offset": 16
+      },
+      "day": {
+        "dtype": "<i4",
+        "itemsize": 4,
+        "offset": 20
+      },
+      "flags": {
+        "dtype": "<u4",
+        "itemsize": 4,
+        "offset": 36
+      },
+      "patient": {
+        "dtype": "<i4",
+        "itemsize": 4,
+        "offset": 12
+      },
+      "provider": {
+        "dtype": "<i4",
+        "itemsize": 4,
+        "offset": 8
+      },
+      "units": {
+        "dtype": "<i4",
+        "itemsize": 4,
+        "offset": 32
+      }
+    },
+    "flags": {
+      "billed_cents_missing": 32,
+      "claim_missing": 1,
+      "day_missing": 16,
+      "hidden_labels_or_simulation_truth_encoded": false,
+      "patient_missing": 4,
+      "procedure_missing": 8,
+      "provider_missing": 2,
+      "units_missing": 64
+    },
+    "itemsize": 40,
+    "missing_encodings": {
+      "day": -2147483648,
+      "integer_identifiers": -1,
+      "money_or_units": "zero value with the corresponding flags bit set"
+    }
+  },
+  "created_at_utc": "2026-12-02T16:54:10.104241+00:00",
+  "full_scale_40m": {
+    "executed": false,
+    "expected_raw_memmap_bytes": 1600000000,
+    "explicit_command": "python scripts/run_unit4_storage.py --benchmark-lines 40000000 --confirm-large-workload --approval-record PATH_TO_INSTRUCTOR_ACCEPTANCE",
+    "reason": "No instructor acceptance record is present in the project or supplied with this phase request.",
+    "status": "PENDING_INSTRUCTOR_ACCEPTANCE"
+  },
+  "graph_profiles": {
+    "external_validation": {
+      "bfs_python_numba_parity": true,
+      "full_period": {
+        "components": 399,
+        "edges": 11902,
+        "isolated_nodes": 398,
+        "nodes": 5300
+      },
+      "historical_train_only": {
+        "components": 718,
+        "edges": 9200,
+        "feature_asof": "2025-05-31",
+        "future_edges_used": 0,
+        "heldout_claim_ids_used": 0,
+        "isolated_nodes": 717,
+        "nodes": 5300,
+        "ring_labels_or_hidden_truth_used": false
+      },
+      "parallelization_evidence": true,
+      "summary_python_numba_parallel_parity": true,
+      "summary_python_numba_serial_parity": true
+    },
+    "main": {
+      "bfs_python_numba_parity": true,
+      "full_period": {
+        "components": 90,
+        "edges": 49460,
+        "isolated_nodes": 89,
+        "nodes": 10500
+      },
+      "historical_train_only": {
+        "components": 203,
+        "edges": 37615,
+        "feature_asof": "2025-05-31",
+        "future_edges_used": 0,
+        "heldout_claim_ids_used": 0,
+        "isolated_nodes": 202,
+        "nodes": 10500,
+        "ring_labels_or_hidden_truth_used": false
+      },
+      "parallelization_evidence": true,
+      "summary_python_numba_parallel_parity": true,
+      "summary_python_numba_serial_parity": true
+    },
+    "pilot": {
+      "bfs_python_numba_parity": true,
+      "full_period": {
+        "components": 4307,
+        "edges": 8095,
+        "isolated_nodes": 4304,
+        "nodes": 10500
+      },
+      "historical_train_only": {
+        "components": 5338,
+        "edges": 6075,
+        "feature_asof": "2025-05-31",
+        "future_edges_used": 0,
+        "heldout_claim_ids_used": 0,
+        "isolated_nodes": 5332,
+        "nodes": 10500,
+        "ring_labels_or_hidden_truth_used": false
+      },
+      "parallelization_evidence": true,
+      "summary_python_numba_parallel_parity": true,
+      "summary_python_numba_serial_parity": true
+    }
+  },
+  "pipeline": {
+    "implemented_units_dispatched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "reused_units": [
+      1,
+      2,
+      3
+    ],
+    "status": "complete",
+    "unit_request": "all",
+    "unit_v_pending": true
+  },
+  "preservation": {
+    "changed_protected_files": [],
+    "missing_previous_files": [],
+    "phase1_through_phase5_files_unchanged": true,
+    "snapshot_file_count": 935,
+    "snapshot_total_bytes": 358429820
+  },
+  "tests": {
+    "baseline_passed": true,
+    "baseline_test_count": 101,
+    "final_passed": true,
+    "final_test_count": 123
+  }
+}

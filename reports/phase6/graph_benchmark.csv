@@ -1,0 +1,16 @@
+profile,operation,warm_median_seconds,compilation_seconds,numerical_parity,thread_count,parallelization_evidence,input_nodes,input_edges,repetitions,process_peak_rss_bytes
+main,connected_components_python,0.0103678749946993,0.0,True,1,False,10500,49460,3,621215744
+main,connected_components_numba_njit,0.0001119579974329,0.0541525000007823,True,1,False,10500,49460,3,621215744
+main,provider_summaries_python,0.0400531659979606,0.0,True,1,False,10500,49460,3,621215744
+main,provider_summaries_numba_serial,0.0008487919985782,0.1737856249965261,True,1,False,10500,49460,3,621215744
+main,provider_summaries_numba_parallel,0.0002827920034178,0.581313875001797,True,10,True,10500,49460,3,621215744
+external_validation,connected_components_python,0.00315079199936,0.0,True,1,False,5300,11902,3,421068800
+external_validation,connected_components_numba_njit,4.124999395571649e-05,0.0551704579993383,True,1,False,5300,11902,3,421068800
+external_validation,provider_summaries_python,0.0068661250043078,0.0,True,1,False,5300,11902,3,421068800
+external_validation,provider_summaries_numba_serial,0.0001357500004814,0.1694605000011506,True,1,False,5300,11902,3,421068800
+external_validation,provider_summaries_numba_parallel,0.0001684999951976,0.5693654999995488,True,10,True,5300,11902,3,421068800
+pilot,connected_components_python,0.004298833999200724,0.0,True,1,False,10500,8095,3,385908736
+pilot,connected_components_numba_njit,4.591699689626694e-05,0.05430704099853756,True,1,False,10500,8095,3,385908736
+pilot,provider_summaries_python,0.004009165997558739,0.0,True,1,False,10500,8095,3,385908736
+pilot,provider_summaries_numba_serial,6.654099706793204e-05,0.16805412500252714,True,1,False,10500,8095,3,385908736
+pilot,provider_summaries_numba_parallel,0.00016437500016763806,0.5737739999967744,True,10,True,10500,8095,3,385908736

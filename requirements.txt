@@ -1,0 +1,3 @@
+# Complete tested environment for the integrated Units I–V project.
+# Verified with Python 3.12.16 on macOS ARM64; see docs/REPRODUCIBILITY.md.
+-r requirements-unit5.txt

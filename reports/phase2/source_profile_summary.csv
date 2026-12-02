@@ -1,0 +1,5 @@
+source,table,rows_in_eda_sample,amount_field,currency,note,rows
+D01,train+test sampled claim headers,80000.0,reimbursed_amt,USD,Not submitted billed charge.,
+D07,claim lines,,billed_amt,USD,Synthetic category codes; no phantom positives in raw sample.,65190.0
+D08,medical claim lines,,billed_amt,USD,"Synthetic, statistical labels; feature as-of unavailable.",12845.0
+SYNTH_MAIN,claim lines,,billed_amt,USD,Generated simulation; configured rates are not industry prevalence.,122007.0

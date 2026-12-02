@@ -1,0 +1,324 @@
+{
+  "D01:train": {
+    "cohort": "train",
+    "d01_procedure_slots_promoted_to_lines": false,
+    "d01_provider_id_joined_to_cms_npi": false,
+    "joins": {
+      "claim_lines_to_claims": {
+        "reason": "Source does not provide genuine independently billed claim lines.",
+        "rows_before": 0,
+        "status": "NOT_EVALUABLE"
+      },
+      "claims_to_beneficiaries": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "cohort",
+          "source",
+          "patient_id"
+        ],
+        "matched_rows": 558211,
+        "row_count_preserved": true,
+        "rows_after": 558211,
+        "rows_before": 558211,
+        "unmatched_rows": 0
+      },
+      "claims_to_providers": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "cohort",
+          "source",
+          "provider_id"
+        ],
+        "matched_rows": 558211,
+        "row_count_preserved": true,
+        "rows_after": 558211,
+        "rows_before": 558211,
+        "unmatched_rows": 0
+      },
+      "diagnoses_to_compatible_versioned_icd": {
+        "reason": "D01 is source-reported ICD-9-CM with unspecified release; D05 FY2023 ICD-10 is not compatible.",
+        "reference_origin": "D05 FY2023 ICD-10-CM/PCS; intentionally not joined",
+        "rows_before": 1826615,
+        "status": "NOT_EVALUABLE"
+      },
+      "eligible_lines_to_peer_reference": {
+        "reason": "A genuine line table or source-specific peer reference is unavailable.",
+        "rows_before": 0,
+        "status": "NOT_EVALUABLE"
+      },
+      "procedure_lines_to_compatible_catalog": {
+        "reason": "No authorized compatible procedure catalog is available for this source code system.",
+        "rows_before": 0,
+        "status": "NOT_EVALUABLE"
+      }
+    },
+    "source": "D01",
+    "source_local": true
+  },
+  "D07:default": {
+    "cohort": null,
+    "d01_procedure_slots_promoted_to_lines": false,
+    "d01_provider_id_joined_to_cms_npi": false,
+    "joins": {
+      "claim_lines_to_claims": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "claim_id"
+        ],
+        "matched_rows": 65190,
+        "patient_id_association_mismatches": 0,
+        "provider_id_association_mismatches": 0,
+        "row_count_preserved": true,
+        "rows_after": 65190,
+        "rows_before": 65190,
+        "unmatched_rows": 0
+      },
+      "claims_to_beneficiaries": {
+        "reason": "No separate beneficiary table is available for this source/cohort.",
+        "rows_before": 65190,
+        "status": "NOT_EVALUABLE"
+      },
+      "claims_to_providers": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "provider_id"
+        ],
+        "matched_rows": 65190,
+        "row_count_preserved": true,
+        "rows_after": 65190,
+        "rows_before": 65190,
+        "unmatched_rows": 0
+      },
+      "diagnoses_to_compatible_versioned_icd": {
+        "reason": "No diagnosis rows are available.",
+        "status": "NOT_EVALUABLE"
+      },
+      "eligible_lines_to_peer_reference": {
+        "reason": "A genuine line table or source-specific peer reference is unavailable.",
+        "rows_before": 65190,
+        "status": "NOT_EVALUABLE"
+      },
+      "procedure_lines_to_compatible_catalog": {
+        "reason": "No authorized compatible procedure catalog is available for this source code system.",
+        "rows_before": 65190,
+        "status": "NOT_EVALUABLE"
+      }
+    },
+    "source": "D07",
+    "source_local": true
+  },
+  "D08:default": {
+    "cohort": null,
+    "d01_procedure_slots_promoted_to_lines": false,
+    "d01_provider_id_joined_to_cms_npi": false,
+    "joins": {
+      "claim_lines_to_claims": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "claim_id"
+        ],
+        "matched_rows": 12845,
+        "patient_id_association_mismatches": 0,
+        "provider_id_association_mismatches": 0,
+        "row_count_preserved": true,
+        "rows_after": 12845,
+        "rows_before": 12845,
+        "unmatched_rows": 0
+      },
+      "claims_to_beneficiaries": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "patient_id"
+        ],
+        "matched_rows": 12845,
+        "row_count_preserved": true,
+        "rows_after": 12845,
+        "rows_before": 12845,
+        "unmatched_rows": 0
+      },
+      "claims_to_providers": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "provider_id"
+        ],
+        "matched_rows": 12845,
+        "row_count_preserved": true,
+        "rows_after": 12845,
+        "rows_before": 12845,
+        "unmatched_rows": 0
+      },
+      "diagnoses_to_compatible_versioned_icd": {
+        "reason": "D08 diagnosis rows identify ICD-10-CM but do not provide a verified code release.",
+        "rows_before": 25690,
+        "status": "NOT_EVALUABLE"
+      },
+      "eligible_lines_to_peer_reference": {
+        "reason": "A genuine line table or source-specific peer reference is unavailable.",
+        "rows_before": 12845,
+        "status": "NOT_EVALUABLE"
+      },
+      "procedure_lines_to_compatible_catalog": {
+        "reason": "No authorized compatible procedure catalog is available for this source code system.",
+        "rows_before": 12845,
+        "status": "NOT_EVALUABLE"
+      }
+    },
+    "source": "D08",
+    "source_local": true
+  },
+  "SYNTH:main": {
+    "cohort": null,
+    "d01_procedure_slots_promoted_to_lines": false,
+    "d01_provider_id_joined_to_cms_npi": false,
+    "joins": {
+      "claim_lines_to_claims": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "claim_id"
+        ],
+        "matched_rows": 122007,
+        "patient_id_association_mismatches": 0,
+        "provider_id_association_mismatches": 0,
+        "row_count_preserved": true,
+        "rows_after": 122007,
+        "rows_before": 122007,
+        "unmatched_rows": 0
+      },
+      "claims_to_beneficiaries": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "patient_id"
+        ],
+        "matched_rows": 100000,
+        "row_count_preserved": true,
+        "rows_after": 100000,
+        "rows_before": 100000,
+        "unmatched_rows": 0
+      },
+      "claims_to_providers": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "provider_id"
+        ],
+        "matched_rows": 100000,
+        "row_count_preserved": true,
+        "rows_after": 100000,
+        "rows_before": 100000,
+        "unmatched_rows": 0
+      },
+      "diagnoses_to_compatible_versioned_icd": {
+        "reason": "No diagnosis rows are available.",
+        "status": "NOT_EVALUABLE"
+      },
+      "eligible_lines_to_peer_reference": {
+        "future_reference_rows_excluded": 0,
+        "matched_rows": 122007,
+        "reference_origin": "Track C fictional peer_reference; not CMS or market data",
+        "row_count_preserved": true,
+        "rows_after": 122007,
+        "rows_before": 122007,
+        "scoring_implemented": false,
+        "status": "SUPPORTED_RETROSPECTIVE_LOOKUP",
+        "unmatched_rows": 0
+      },
+      "procedure_lines_to_compatible_catalog": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "code_system",
+          "cpt_code"
+        ],
+        "matched_rows": 122007,
+        "reference_origin": "Fictional Track C DEMO catalog; not a CPT/HCPCS code list.",
+        "row_count_preserved": true,
+        "rows_after": 122007,
+        "rows_before": 122007,
+        "unmatched_rows": 0
+      }
+    },
+    "source": "SYNTH",
+    "source_local": true
+  },
+  "SYNTH:pilot": {
+    "cohort": null,
+    "d01_procedure_slots_promoted_to_lines": false,
+    "d01_provider_id_joined_to_cms_npi": false,
+    "joins": {
+      "claim_lines_to_claims": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "claim_id"
+        ],
+        "matched_rows": 12175,
+        "patient_id_association_mismatches": 0,
+        "provider_id_association_mismatches": 0,
+        "row_count_preserved": true,
+        "rows_after": 12175,
+        "rows_before": 12175,
+        "unmatched_rows": 0
+      },
+      "claims_to_beneficiaries": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "patient_id"
+        ],
+        "matched_rows": 10000,
+        "row_count_preserved": true,
+        "rows_after": 10000,
+        "rows_before": 10000,
+        "unmatched_rows": 0
+      },
+      "claims_to_providers": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "source",
+          "provider_id"
+        ],
+        "matched_rows": 10000,
+        "row_count_preserved": true,
+        "rows_after": 10000,
+        "rows_before": 10000,
+        "unmatched_rows": 0
+      },
+      "diagnoses_to_compatible_versioned_icd": {
+        "reason": "No diagnosis rows are available.",
+        "status": "NOT_EVALUABLE"
+      },
+      "eligible_lines_to_peer_reference": {
+        "future_reference_rows_excluded": 0,
+        "matched_rows": 12175,
+        "reference_origin": "Track C fictional peer_reference; not CMS or market data",
+        "row_count_preserved": true,
+        "rows_after": 12175,
+        "rows_before": 12175,
+        "scoring_implemented": false,
+        "status": "SUPPORTED_RETROSPECTIVE_LOOKUP",
+        "unmatched_rows": 0
+      },
+      "procedure_lines_to_compatible_catalog": {
+        "cardinality": "many_to_one",
+        "keys": [
+          "code_system",
+          "cpt_code"
+        ],
+        "matched_rows": 12175,
+        "reference_origin": "Fictional Track C DEMO catalog; not a CPT/HCPCS code list.",
+        "row_count_preserved": true,
+        "rows_after": 12175,
+        "rows_before": 12175,
+        "unmatched_rows": 0
+      }
+    },
+    "source": "SYNTH",
+    "source_local": true
+  }
+}

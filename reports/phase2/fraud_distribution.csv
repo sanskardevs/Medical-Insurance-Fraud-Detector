@@ -1,0 +1,28 @@
+source,label_granularity,category,count,denominator,share_of_denominator,interpretation
+D01,provider,PotentialFraud_No,4904,5410,0.9064695009242144,Provider-level label; not a claim label.
+D01,provider,PotentialFraud_Yes,506,5410,0.09353049907578559,Provider-level label; not a claim label.
+D07,claim/line,labeled_nonfraud_sample,63677,65190,0.9767909188525847,Source's explicit synthetic negative class; not an unknown-label default.
+D07,claim/line,duplicate_billing,38,65190,0.0005829114894922535,Synthetic source labels; not independently adjudicated.
+D07,claim/line,excessive_services,751,65190,0.01152017180549164,Synthetic source labels; not independently adjudicated.
+D07,claim/line,referral_ring,145,65190,0.0022242675256941248,Synthetic source labels; not independently adjudicated.
+D07,claim/line,unbundling,471,65190,0.007225034514496088,Synthetic source labels; not independently adjudicated.
+D07,claim/line,upcoding,108,65190,0.0016566958122411412,Synthetic source labels; not independently adjudicated.
+D07,claim/line,phantom_billing,0,65190,0.0,No phantom billing positives in acquired file.
+D08,claim/line,labeled_nonfraud_sample,12198,12845,0.9496302063059556,Source's explicit synthetic negative class; not an unknown-label default.
+D08,claim/line,Duplicate,126,12845,0.009809264305177113,Synthetic source labels; not independently adjudicated.
+D08,claim/line,Identity_Theft,56,12845,0.004359673024523161,Synthetic source labels; not independently adjudicated.
+D08,claim/line,Phantom,138,12845,0.010743479953289217,Synthetic source labels; not independently adjudicated.
+D08,claim/line,Unbundling,134,12845,0.01043207473725185,Synthetic source labels; not independently adjudicated.
+D08,claim/line,Upcoding,193,12845,0.015025301673803036,Synthetic source labels; not independently adjudicated.
+SYNTH_PILOT,claim,billing_ring_related,50,10000,0.005,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_PILOT,claim,duplicate_billing,75,10000,0.0075,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_PILOT,claim,phantom_billing,175,10000,0.0175,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_PILOT,claim,upcoding,200,10000,0.02,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_MAIN,claim,billing_ring_related,500,100000,0.005,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_MAIN,claim,duplicate_billing,750,100000,0.0075,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_MAIN,claim,phantom_billing,1750,100000,0.0175,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_MAIN,claim,upcoding,2000,100000,0.02,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_EXTERNAL_VALIDATION,claim,billing_ring_related,210,20000,0.0105,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_EXTERNAL_VALIDATION,claim,duplicate_billing,280,20000,0.014,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_EXTERNAL_VALIDATION,claim,phantom_billing,420,20000,0.021,Configurable synthetic scenario; distribution is not industry prevalence.
+SYNTH_EXTERNAL_VALIDATION,claim,upcoding,490,20000,0.0245,Configurable synthetic scenario; distribution is not industry prevalence.
